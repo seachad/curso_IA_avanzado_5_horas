@@ -1,6 +1,6 @@
 # IA en acción — SEACHAD
 
-Cinco proyectos, cinco horas. Cada hora contiene doce píldoras de cinco minutos.
+Cinco proyectos, cinco horas. Cada hora contiene seis píldoras de diez minutos.
 
 Abre `index.html` para entrar en el curso. La primera hora incluye una lista breve de preparación con ChatGPT Free y GitHub Free.
 

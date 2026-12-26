@@ -2,7 +2,7 @@
 
 **SEACHAD · Edición alumnos · 26 de diciembre de 2026**
 
-Empieza por `index.html`. El curso contiene cinco horas independientes, cada una dividida en doce píldoras de cinco minutos. Puede impartirse en cinco días de una hora o en sesiones de dos, dos y una hora.
+Empieza por `index.html`. El curso contiene cinco horas independientes, cada una dividida en seis píldoras de diez minutos. Puede impartirse en cinco días de una hora o en sesiones de dos, dos y una hora.
 
 | Hora | Actividad | Presentación |
 |---|---|---|
@@ -16,9 +16,9 @@ Esta edición contiene únicamente material para alumnos. El guion docente se di
 
 ## Qué hay dentro
 
-- Cinco PowerPoint editables de 15 diapositivas: portada, doce píldoras, cierre y práctica adicional. Las diapositivas son breves y las notas amplían conceptos, ejemplos y trucos.
+- Cinco PowerPoint editables de 9 diapositivas: portada, seis píldoras, cierre y práctica adicional. Las diapositivas son breves y las notas amplían conceptos, ejemplos y trucos.
 - Cinco HTML autónomos: explicaciones, retos, prompts copiables, preguntas con respuesta razonada, temporizador, notas, progreso local y exportación del cuaderno.
-- Las prácticas permiten calcular, buscar fuentes, explorar un grafo, organizar archivos virtuales, crear una web y jugar una partida local.
+- Las prácticas permiten mejorar prompts, buscar fuentes, explorar un grafo, organizar archivos virtuales, crear una web y jugar una partida local.
 - Materiales de práctica: carpeta ZIP, skill descargable, documentos ficticios, prompts y archivos generados desde las actividades.
 - Código de los laboratorios como referencia y backend opcional para salas entre dispositivos.
 

@@ -19,7 +19,8 @@ window.COURSE_LABS[1] = {
     const FOLLOWUP_EXAMPLE = 'Ahora somos 8 personas y tenemos 10 minutos en total. Adapta el juego anterior. Mantén el presupuesto de 0 €, solo papel y lápices, sin móviles, internet ni eliminaciones. Reparte la participación y los 10 minutos, incluida la explicación. Devuelve un máximo de 6 reglas claras.';
     const HANDOFF_EXAMPLE = 'Quiero un juego cooperativo de aula. Estado actual: 8 personas, 10 minutos en total y 0 €. Tenemos papel y lápices. Sin móviles, internet ni eliminaciones: todo el grupo participa.\nBorrador de este ejemplo: cuatro parejas dibujan, intercambian papeles y crean historias. Falta ajustar las reglas y repartir los 10 minutos, incluida la explicación y el cierre.\nSiguiente paso: devuelve un máximo de 6 reglas claras y comprueba la participación de las ocho personas.';
     const STEPS = ['Probar', 'Cazar fallos', 'Mi prompt', 'Contexto', 'Tokens', 'Mi entrega'];
-    const PILL_STEPS = [0, 0, 2, 1, 2, 2, 3, 3, 4, 4, 5, 5];
+    const PILL_STEPS = [0, 1, 2, 3, 4, 5];
+    const NAVIGATION_VERSION = 3;
     const flaws = [
       { id: 'people', fragment: 'cuatro parejas', options: ['Necesita 8 personas y solo somos 6.', 'El juego cuesta dinero.', 'Una pareja no puede dibujar.'], correct: 0, feedback: '4 × 2 = 8. Para 6 personas caben 3 parejas. El prompt debe decir cuántas personas jugarán.', retry: 'Mira el tamaño del grupo: ¿cuántas personas forman cuatro parejas?' },
       { id: 'time', fragment: '25 minutos', options: ['Deja fuera a dos personas.', 'Supera los 15 minutos disponibles.', 'Una partida debe durar siempre una hora.'], correct: 1, feedback: 'Se pasa 10 minutos. Pide tiempos que sumen 15, incluida la explicación y el cierre.', retry: 'Compara los 25 minutos de la respuesta con el tiempo total del reto.' },
@@ -30,10 +31,11 @@ window.COURSE_LABS[1] = {
     const textLimits = { initialReal: 10000, errorNote: 2500, prompt: 12000, responseReal: 12000, repairNote: 4000, followup: 6000, handoff: 6000, transferNote: 6000 };
     const rawSaved = ctx.get(KEY, {});
     const saved = rawSaved && typeof rawSaved === 'object' && !Array.isArray(rawSaved) && rawSaved.version === 2 ? rawSaved : {};
-    const state = { version: 2, step: 0, lastPill: null, initialMode: '', initialReal: '', activeFlaw: '', answers: {}, errorNote: '', prompt: '', reviewOpen: false, responseMode: '', responseReal: '', repairNote: '', tested: false, followup: '', contextMode: 'same', handoff: '', tokenView: 'entry', tokensShown: false, tokenAnswer: '', transferNote: '', transferAssigned: false };
+    const state = { version: 2, navigationVersion: NAVIGATION_VERSION, step: 0, lastPill: null, initialMode: '', initialReal: '', activeFlaw: '', answers: {}, errorNote: '', prompt: '', reviewOpen: false, responseMode: '', responseReal: '', repairNote: '', tested: false, followup: '', contextMode: 'same', handoff: '', tokenView: 'entry', tokensShown: false, tokenAnswer: '', transferNote: '', transferAssigned: false };
     for (const field of Object.keys(textLimits)) if (typeof saved[field] === 'string') state[field] = saved[field].slice(0, textLimits[field]);
     if (Number.isInteger(saved.step) && saved.step >= 0 && saved.step < STEPS.length) state.step = saved.step;
-    if (Number.isInteger(saved.lastPill) && saved.lastPill >= 0 && saved.lastPill < 12) state.lastPill = saved.lastPill;
+    // Los índices del antiguo recorrido de doce píldoras no identifican los seis bloques nuevos.
+    if (saved.navigationVersion === NAVIGATION_VERSION && Number.isInteger(saved.lastPill) && saved.lastPill >= 0 && saved.lastPill < PILL_STEPS.length) state.lastPill = saved.lastPill;
     for (const field of ['initialMode', 'responseMode']) if (['', 'prepared', 'real'].includes(saved[field])) state[field] = saved[field];
     for (const field of ['reviewOpen', 'tested', 'tokensShown', 'transferAssigned']) state[field] = saved[field] === true;
     if (saved.contextMode === 'new') state.contextMode = 'new';
@@ -231,7 +233,7 @@ window.COURSE_LABS[1] = {
     function deliveryHTML() {
       const missing = missingEvidence();
       const initialSource = state.initialMode === 'prepared' ? 'Ejemplo preparado' : state.initialMode === 'real' ? 'Prueba externa pegada' : 'Prueba pendiente';
-      const transfer = `<details class="l1-help" id="l1-transfer" ${state.lastPill === 11 ? 'open' : ''}><summary>Último reto: otra petición</summary><div class="l1-detail-body"><p>Mejora «Explícame la fotosíntesis» para alguien que empieza y tiene 10 minutos. Pide un formato breve y una forma de comprobar si lo ha entendido.</p><label class="l1-label" for="l1-transfer-note">Tu nuevo prompt</label><textarea id="l1-transfer-note" data-l1-field="transferNote" maxlength="6000" rows="4" placeholder="Incluye objetivo, contexto, límites, formato y una comprobación…">${esc(state.transferNote)}</textarea><p class="l1-source">Se guarda en esta entrega. No hace falta enviar otra consulta a una IA.</p></div></details>`;
+      const transfer = `<details class="l1-help" id="l1-transfer" ${state.lastPill === 5 ? 'open' : ''}><summary>Último reto: otra petición</summary><div class="l1-detail-body"><p>Mejora «Explícame la fotosíntesis» para alguien que empieza y tiene 10 minutos. Pide un formato breve y una forma de comprobar si lo ha entendido.</p><label class="l1-label" for="l1-transfer-note">Tu nuevo prompt</label><textarea id="l1-transfer-note" data-l1-field="transferNote" maxlength="6000" rows="4" placeholder="Incluye objetivo, contexto, límites, formato y una comprobación…">${esc(state.transferNote)}</textarea><p class="l1-source">Se guarda en esta entrega. No hace falta enviar otra consulta a una IA.</p></div></details>`;
       return `<p class="l1-instruction">Guarda el antes, el después, un error corregido y el relevo.</p><div class="l1-delivery-grid"><div class="l1-delivery-card"><strong>Antes</strong><span>${esc(initialSource)}</span><div><button class="btn" type="button" data-l1-step="0">Ver paso 1</button></div></div><div class="l1-delivery-card"><strong>Después</strong><span>${state.prompt.trim() ? 'Tu texto guardado' : 'Prompt pendiente'}</span><div><button class="btn" type="button" data-l1-step="2">Editar prompt</button></div></div><div class="l1-delivery-card"><strong>Contexto</strong><span>6 → 8 personas · 15 → 10 min</span></div><div class="l1-delivery-card"><strong>Relevo</strong><span>${state.handoff.trim() ? 'Tu resumen guardado' : 'Resumen pendiente'}</span><div><button class="btn" type="button" data-l1-action="edit-handoff">Editar relevo</button></div></div></div><label class="l1-label" for="l1-final-repair">¿Qué error corregiste y cómo?</label><textarea id="l1-final-repair" data-l1-field="repairNote" maxlength="4000" rows="3" placeholder="Antes… Cambié… Ahora…">${esc(state.repairNote)}</textarea><p class="small" id="l1-delivery-status" role="status">${missing.length ? 'Puedes descargar un borrador. Falta: ' + esc(missing.join(', ')) + '.' : '<span class="l1-ready">Tienes las evidencias escritas.</span> Revisa su contenido con otra persona.'}</p><div class="l1-controls"><button class="btn primary" type="button" id="l1-download" data-l1-action="download">Descargar mi rescate</button><button class="btn" type="button" id="l1-copy-delivery" data-l1-action="copy-delivery">Copiar entrega</button></div>${transfer}${help('Ver entrega completa', `<pre class="l1-code" id="l1-delivery-preview">${esc(makeDelivery())}</pre>`)}${help('Entender mejor', '<p>No hay una nota automática. La descarga recoge lo que has escrito y distingue las pruebas externas de los ejemplos preparados.</p><p>Guarda el archivo para recuperar el trabajo en otro dispositivo. El guardado del navegador puede borrarse y no sincroniza por sí solo.</p>')}`;
     }
 
@@ -344,17 +346,15 @@ window.COURSE_LABS[1] = {
 
     /**
      * Abre el paso asociado a una nueva píldora sin deshacer navegación manual.
-     * @param {CustomEvent} event - course:practice con detail.pillIndex entre 0 y 11.
+     * @param {CustomEvent} event - course:practice con detail.pillIndex entre 0 y 5.
      * Generated by ChatGPT, owner Seachad - (FGV).
->>> container.dispatchEvent(new CustomEvent('course:practice', {detail:{pillIndex:7}}));
+>>> container.dispatchEvent(new CustomEvent('course:practice', {detail:{pillIndex:3}}));
      */
     function onCoursePractice(event) {
       const index = event.detail && event.detail.pillIndex;
       if (!Number.isInteger(index) || index < 0 || index >= PILL_STEPS.length || index === state.lastPill) return;
       state.lastPill = index; state.step = PILL_STEPS[index];
-      if (index === 7) state.contextMode = 'new';
-      if (index === 5) state.reviewOpen = true;
-      if (index === 11) state.transferAssigned = true;
+      if (index === 5) state.transferAssigned = true;
       persist(); render();
     }
 
