@@ -6,7 +6,7 @@ Empieza por `index.html`. El curso contiene cinco horas independientes, cada una
 
 | Hora | Actividad | Presentación |
 |---|---|---|
-| 1 · Plan con presupuesto | [Abrir](Hora_01_Plan_con_presupuesto.html) | [PowerPoint](presentaciones/Hora_01_Plan_con_presupuesto.pptx) |
+| 1 · Rescata un prompt | [Abrir](Hora_01_Plan_con_presupuesto.html) | [PowerPoint](presentaciones/Hora_01_Plan_con_presupuesto.pptx) |
 | 2 · Misterio documental | [Abrir](Hora_02_Misterio_documental.html) | [PowerPoint](presentaciones/Hora_02_Misterio_documental.pptx) |
 | 3 · Agente de archivos | [Abrir](Hora_03_Agente_de_archivos.html) | [PowerPoint](presentaciones/Hora_03_Agente_de_archivos.pptx) |
 | 4 · Mi primera web | [Abrir](Hora_04_Mi_primera_web.html) | [PowerPoint](presentaciones/Hora_04_Mi_primera_web.pptx) |

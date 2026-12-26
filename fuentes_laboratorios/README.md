@@ -20,7 +20,7 @@ La aplicación principal decide cómo guardar los datos; la versión entregada u
 
 ## Qué hace cada archivo
 
-- **lab1.js:** compara dos planes con un catálogo ficticio, calcula céntimos y minutos, comprueba lluvia y presupuesto, exporta un brief y simula costes de tokens con tarifas editables de ejemplo.
+- **lab1.js:** guía el proyecto «Rescata un prompt». El alumno prueba una petición vaga, detecta errores en una respuesta preparada, redacta una instrucción mejor, observa cambios del contexto y explora qué son los tokens. Exporta su antes y después y un resumen para continuar el proyecto. El feedback local es didáctico; no evalúa texto libre con una IA ni conecta una API.
 - **lab2.js:** busca realmente entre seis documentos ficticios mediante coincidencias de palabras. El grafo manual permite explorar relaciones con sus evidencias. Las respuestas orientativas están escritas de antemano y se identifican como ejemplos. El prompt exportado solo incorpora los documentos recuperados. No constituye un servicio RAG ni GraphRAG con generación en vivo.
 - **lab3.js:** organiza una carpeta virtual, propone un dry-run, crea una copia, verifica el resultado, corrige un fallo deliberado y permite deshacer. Descarga una carpeta ZIP real con diez archivos de práctica, LEEME y SKILL.md. La simulación no obtiene acceso al disco del alumno.
 - **lab4.js:** genera una web autónoma de tres secciones con una interacción local. El alumnado puede editar el código, probarlo en un iframe con origen aislado y descargar `index.html`. El laboratorio no publica ni se conecta a GitHub.

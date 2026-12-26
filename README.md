@@ -8,7 +8,7 @@ Las páginas muestran una idea, un diagrama y una acción. Pulsa **Entender mejo
 
 ## Proyectos
 
-1. Un plan con presupuesto.
+1. Rescata un prompt: objetivo, errores, contexto y tokens.
 2. El misterio del trofeo.
 3. Un agente pone orden.
 4. Tu primera web publicada.
