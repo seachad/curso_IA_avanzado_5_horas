@@ -1,0 +1,13 @@
+# Material docente privado: se distribuye fuera del repositorio público.
+docentes/
+*_Docente.html
+*_Docente.pptx
+Indice_Docente.html
+GUIA_DOCENTE.md
+LEEME_DOCENTE.md
+PREPARACION_GRATUITA_DOCENTE.md
+Curso_IA_5_Horas_Docentes.zip
+.env
+.env.*
+node_modules/
+.wrangler/
