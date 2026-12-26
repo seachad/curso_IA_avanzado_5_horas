@@ -1,51 +1,55 @@
-# IA en acción · Cinco proyectos, cinco horas
+# IA en acción · Cinco días, cinco proyectos
 
 **SEACHAD · Edición alumnos · 26 de diciembre de 2026**
 
-Empieza por `index.html`. El curso contiene cinco horas independientes, cada una dividida en seis píldoras de diez minutos. Puede impartirse en cinco días de una hora o en sesiones de dos, dos y una hora.
+Empieza por [index.html](index.html). Cada día dura una hora y contiene seis píldoras de diez minutos: **2 para entender, 6 para practicar y 2 para revisar**. También se pueden agrupar las sesiones en dos, dos y una hora, conservando el comienzo y cierre de cada proyecto.
 
-| Hora | Actividad | Presentación |
-|---|---|---|
+| Día | Actividad | Presentación |
+| --- | --- | --- |
 | 1 · Rescata un prompt | [Abrir](Hora_01_Plan_con_presupuesto.html) | [PowerPoint](presentaciones/Hora_01_Plan_con_presupuesto.pptx) |
-| 2 · Misterio documental | [Abrir](Hora_02_Misterio_documental.html) | [PowerPoint](presentaciones/Hora_02_Misterio_documental.pptx) |
-| 3 · Agente de archivos | [Abrir](Hora_03_Agente_de_archivos.html) | [PowerPoint](presentaciones/Hora_03_Agente_de_archivos.pptx) |
-| 4 · Mi primera web | [Abrir](Hora_04_Mi_primera_web.html) | [PowerPoint](presentaciones/Hora_04_Mi_primera_web.pptx) |
+| 2 · El misterio del trofeo | [Abrir](Hora_02_Misterio_documental.html) | [PowerPoint](presentaciones/Hora_02_Misterio_documental.pptx) |
+| 3 · Un agente pone orden | [Abrir](Hora_03_Agente_de_archivos.html) | [PowerPoint](presentaciones/Hora_03_Agente_de_archivos.pptx) |
+| 4 · Tu primera web publicada | [Abrir](Hora_04_Mi_primera_web.html) | [PowerPoint](presentaciones/Hora_04_Mi_primera_web.pptx) |
 | 5 · Palabras en equipo | [Abrir](Hora_05_Palabras_en_equipo.html) | [PowerPoint](presentaciones/Hora_05_Palabras_en_equipo.pptx) |
 
-Esta edición contiene únicamente material para alumnos. El guion docente se distribuye aparte y no forma parte del sitio público.
+## Cómo utilizar cada día
 
-## Qué hay dentro
+La pantalla presenta una idea, un diagrama y una acción. **Entender mejor** abre conceptos, ejemplos, tips y explicaciones. **Cómo hago esta práctica** aclara qué viene preparado, qué haces y qué conservas. Las presentaciones tienen diez diapositivas breves, con ampliación en notas: portada, mapa, seis bloques, cierre y apoyo.
 
-- Cinco PowerPoint editables de 9 diapositivas: portada, seis píldoras, cierre y práctica adicional. Las diapositivas son breves y las notas amplían conceptos, ejemplos y trucos.
-- Cinco HTML autónomos: explicaciones, retos, prompts copiables, preguntas con respuesta razonada, temporizador, notas, progreso local y exportación del cuaderno.
-- Las prácticas permiten mejorar prompts, buscar fuentes, explorar un grafo, organizar archivos virtuales, crear una web y jugar una partida local.
-- Materiales de práctica: carpeta ZIP, skill descargable, documentos ficticios, prompts y archivos generados desde las actividades.
-- Código de los laboratorios como referencia y backend opcional para salas entre dispositivos.
+En **Conceptos y materiales** consulta el mapa del día y abre solo las definiciones que necesites. Cada ficha incluye un ejemplo y una confusión que debes evitar. Las tres preguntas iniciales recuperan lo anterior; las tres finales y tres explicaciones con tus palabras comprueban lo aprendido. Están dentro de la primera y última píldoras, sin añadir tiempo a la sesión.
+
+**Mi cuaderno** conserva la modalidad y una evidencia: acción observada, resultado y comprobación. La página no califica automáticamente tu explicación libre. Exporta el cuaderno y el progreso al terminar; el guardado del navegador no sincroniza equipos y puede perderse al borrar sus datos. La exportación de progreso no contiene tokens ni identidad del juego.
+
+## Preparación gratuita
+
+El primer artifact incluye instrucciones para las cuentas y herramientas. Los días 1 y 2 usan ChatGPT Free mediante copiar y pegar. Antes del día 3 se preparan GitHub Free, VS Code y Copilot Free para trabajar con un agente sobre archivos ficticios; el repositorio de Pages se utiliza el día 4. No hacen falta claves API, compras, créditos de pago ni PowerPoint. Revisa edad y permiso familiar antes del registro.
+
+Copilot Free tiene uso limitado por créditos de IA y selección automática de modelos. Las funciones y límites pueden cambiar; comprueba el acceso antes de clase. SKILL.md contiene un procedimiento y se puede aportar como instrucciones si el cliente no la detecta. No concede permisos ni instala herramientas por su nombre. Consulta [configuración de Copilot](https://code.visualstudio.com/docs/setup/copilot) y [créditos de IA](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing).
+
+## Qué funciona de verdad
+
+Los cinco HTML son aplicaciones programadas y **no tienen un LLM conectado**. El buscador del caso recupera documentos por palabras, el simulador de archivos trabaja en una representación virtual, el editor produce HTML real y el juego ejecuta reglas.
+
+La IA real se utiliza en el chat o en el agente externo. Observa qué contexto recibe y qué herramienta actúa. Si falta acceso o cuota, analiza la [demostración real registrada](materiales/Demostracion_agente_real.md) y ensaya en el simulador; conserva la etiqueta correspondiente. Observar una ejecución registrada no equivale a haberla ejecutado tú.
+
+| Material | Para qué sirve |
+| --- | --- |
+| [Kit_agente_gratuito.zip](materiales/Kit_agente_gratuito.zip) | Archivos ficticios, proyecto y skill para el día 3 |
+| [Demostracion_agente_real.md](materiales/Demostracion_agente_real.md) | Acciones y resultados observados de un agente real |
+| [Juego_base.html](materiales/Juego_base.html) | Copia pequeña editable del juego del día 5 |
+
+El reto del juego cambia cada acierto de uno a dos puntos, actualiza el texto y comprueba la regla. Elegir tres o cinco palabras utiliza una opción preparada y no sustituye el cambio de código. La partida local funciona en un dispositivo y no llama a un modelo por turno. Las salas entre móviles utilizan el backend del aula; publicar el cliente en Pages no crea ese servidor. La copia local no modifica las reglas de un servidor ya desplegado.
 
 ## Publicar en GitHub Pages
 
-1. Descomprime el paquete y sube su **contenido**, conservando las carpetas. `index.html` debe quedar en la raíz del repositorio.
-2. En **Settings → Pages**, elige la rama que contiene los archivos y `/(root)` como carpeta de publicación.
-3. Espera al despliegue y abre la URL que muestre GitHub. Comprueba los enlaces y las descargas.
+1. Sube el contenido del paquete del alumno conservando las carpetas. `index.html` debe quedar en la raíz del repositorio público.
+2. En **Settings → Pages**, elige **Deploy from a branch**, la rama que contiene los archivos y **/(root)**.
+3. Guarda, espera al despliegue y abre la URL indicada. Comprueba páginas y descargas.
 
-La guía [PUBLICAR_EN_GITHUB_PAGES.md](PUBLICAR_EN_GITHUB_PAGES.md) desarrolla los pasos. La configuración de cuentas y repositorios se prepara antes del taller.
+[PUBLICAR_EN_GITHUB_PAGES.md](PUBLICAR_EN_GITHUB_PAGES.md) desarrolla los pasos. Guardar un commit y ver el sitio actualizado son comprobaciones distintas. Este paquete contiene únicamente material para alumnos; el guion docente se conserva aparte.
 
-## IA y juego compartido
+Los PPTX son editables en una aplicación compatible. Para tus proyectos trabaja sobre copias. Si modificas el curso, los archivos de `fuentes_laboratorios` sirven como referencia: cambiar una fuente suelta no actualiza automáticamente el JavaScript integrado en los HTML.
 
-Las actividades no llaman a modelos ni contienen claves API. Las respuestas preparadas y las simulaciones se identifican en la interfaz. Para trabajar con una IA real, usa los prompts en una aplicación autorizada para la edad del grupo y las herramientas disponibles. Cada práctica explica qué viene preparado, qué haces y qué puedes conservar. Usa «Entender mejor» cuando necesites más detalle.
+Los datos de práctica son ficticios. Las fuentes oficiales aparecen en las fichas y notas; las condiciones de los servicios se revisaron el 26 de diciembre de 2026.
 
-La demo del juego funciona en un dispositivo. **Las salas entre móviles requieren desplegar el backend opcional**, siguiendo [backend_juego/README.md](backend_juego/README.md). La interfaz sigue alojada en Pages. El backend usa Cloudflare Workers y Durable Objects; se entrega el código y las instrucciones, sin desplegarlo en ninguna cuenta.
-
-El progreso se guarda en el navegador, sin sincronización entre dispositivos. Exporta el cuaderno y el JSON para conservarlo. La exportación de progreso no contiene tokens ni identidad del juego.
-
-## Editar el material
-
-Los PPTX son editables en una aplicación compatible con PowerPoint. Los HTML contienen sus estilos, datos y JavaScript; se pueden modificar sobre una copia. Los archivos de `fuentes_laboratorios` facilitan localizar la lógica. Cambiar una fuente suelta no cambia automáticamente el HTML: actualiza también el script integrado que se sirve al alumnado.
-
-La hora 5 propone un cambio concreto de código: pasar de uno a dos puntos por acierto, actualizar el mensaje y comprobar la regla. El selector de tres o cinco palabras ya forma parte de la plantilla y sirve para practicar configuración.
-
-## Verificación
-
-Los datos del curso son ficticios. Las fuentes oficiales se incluyen en las actividades y notas. Revisa las condiciones y tarifas vigentes de los servicios externos al impartirlo.
-
-Material y código generados con ChatGPT. Owner Seachad - (FGV).
+Material y código preparados con ChatGPT. Owner Seachad - (FGV).

@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-26",
+  "mode": "Demostración real registrada durante la preparación del curso",
+  "application": "ChatGPT con una herramienta de ejecución en una carpeta ficticia aislada",
+  "tool": "exec_command",
+  "model": "La demostración no identifica un modelo comercial concreto.",
+  "actions": [
+    {
+      "action": "Observar",
+      "input": "Listar entrada y leer SKILL.md y final_final.txt",
+      "result": "10 archivos. Un texto ambiguo requiere revisión."
+    },
+    {
+      "action": "Preparar",
+      "input": "Crear un plan de destinos siguiendo la skill",
+      "result": "10 destinos únicos. Un archivo se clasifica en revisar."
+    },
+    {
+      "action": "Actuar",
+      "input": "Copiar los archivos a una nueva salida y crear índice y manifiesto",
+      "result": "10 copias, INDICE.md y manifiesto.json creados."
+    },
+    {
+      "action": "Comprobar y parar",
+      "input": "Comparar los originales con su huella previa y las copias byte a byte",
+      "result": "10 originales intactos y 10 copias idénticas. 0 colisiones. Criterio cumplido."
+    }
+  ],
+  "plan": [
+    {
+      "origen": "entrada/Cartel borrador.svg",
+      "destino": "salida/imagenes/cartel_borrador.svg",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Horario.csv",
+      "destino": "salida/datos/horario.csv",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Icono estrella.svg",
+      "destino": "salida/imagenes/icono_estrella.svg",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Ideas del equipo.txt",
+      "destino": "salida/notas/ideas_del_equipo.txt",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Logo club.svg",
+      "destino": "salida/imagenes/logo_club.svg",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Normas del evento.md",
+      "destino": "salida/documentos/normas_del_evento.md",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/Presupuesto final.csv",
+      "destino": "salida/datos/presupuesto_final.csv",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/README.md",
+      "destino": "salida/documentos/readme.md",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/bienvenida.html",
+      "destino": "salida/web/bienvenida.html",
+      "motivo": "clasificación por extensión según SKILL.md"
+    },
+    {
+      "origen": "entrada/final_final.txt",
+      "destino": "salida/revisar/final_final.txt",
+      "motivo": "intención ambigua: requiere revisión humana"
+    }
+  ],
+  "verification": {
+    "resumen": {
+      "archivos": 10,
+      "originales_intactos": 10,
+      "copias_identicas": 10,
+      "casos_ambiguos": 1,
+      "colisiones": 0,
+      "errores_detectados": 0,
+      "ciclos_de_correccion": 0,
+      "parada": "Criterio cumplido: copias verificadas y ambigüedad señalada. No hace falta otra acción."
+    },
+    "comprobaciones": [
+      {
+        "origen": "entrada/Cartel borrador.svg",
+        "destino": "salida/imagenes/cartel_borrador.svg",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Horario.csv",
+        "destino": "salida/datos/horario.csv",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Icono estrella.svg",
+        "destino": "salida/imagenes/icono_estrella.svg",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Ideas del equipo.txt",
+        "destino": "salida/notas/ideas_del_equipo.txt",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Logo club.svg",
+        "destino": "salida/imagenes/logo_club.svg",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Normas del evento.md",
+        "destino": "salida/documentos/normas_del_evento.md",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/Presupuesto final.csv",
+        "destino": "salida/datos/presupuesto_final.csv",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/README.md",
+        "destino": "salida/documentos/readme.md",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/bienvenida.html",
+        "destino": "salida/web/bienvenida.html",
+        "original_intacto": true,
+        "copia_identica": true
+      },
+      {
+        "origen": "entrada/final_final.txt",
+        "destino": "salida/revisar/final_final.txt",
+        "original_intacto": true,
+        "copia_identica": true
+      }
+    ]
+  }
+}

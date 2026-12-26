@@ -29,8 +29,9 @@ window.COURSE_LABS[3] = {
     if(state.applied&&!Array.isArray(state.applied))state.applied=null;
     container.innerHTML=`<style>
       .lab3-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.lab3-file{padding:.75rem;border:1px solid var(--border,#d8dfe6);border-radius:10px;overflow:hidden}.lab3-file summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}.lab3-file pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}.lab3-tablewrap{overflow:auto}.lab3-table{width:100%;border-collapse:collapse;min-width:510px}.lab3-table th,.lab3-table td{padding:.65rem;text-align:left;border-bottom:1px solid var(--border,#d8dfe6);font-size:.88rem;vertical-align:top}.lab3-table select{max-width:160px}.lab3-state{border-left:4px solid #287456;padding:.9rem 1rem;background:#edf8f1;color:#1b513b;border-radius:4px}.lab3-warning{background:#fff3dd;border-color:#c28222;color:#654518}.lab3-skill{width:100%;min-height:320px;box-sizing:border-box;font:13px/1.6 ui-monospace,monospace}.lab3-log{font-size:.85rem;line-height:1.75}.lab3-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}.lab3-pill{font-weight:700;background:#edf1f8;padding:.35rem .7rem;border-radius:99px;color:#234160}@media(max-width:700px){.lab3-files{grid-template-columns:1fr}}
+      .lab3-anatomy{margin-top:1rem;border-top:1px solid var(--border,#d8dfe6);padding-top:.8rem}.lab3-anatomy>summary{cursor:pointer;font-weight:700}.lab3-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.9rem 0}.lab3-part{padding:.75rem;border-radius:10px;background:#edf3f7;overflow-wrap:anywhere}.lab3-part strong,.lab3-part span{display:block}.lab3-part span{font-size:.85rem;margin-top:.3rem}.lab3-trace{padding-left:1.35rem;line-height:1.65}.lab3-trace li{padding:.35rem 0;overflow-wrap:anywhere}.lab3-trace strong{display:block}@media(max-width:700px){.lab3-parts{grid-template-columns:1fr}}
       </style>
-      <section class="lab-panel"><h3>Del caos a una carpeta revisable</h3><p><strong>Simulación de control de archivos.</strong> Las acciones de esta pantalla solo cambian una carpeta virtual guardada en este navegador. No acceden a tu ordenador, GitHub ni tus documentos personales.</p><p>Puedes descargar una carpeta real de práctica y la skill para repetir el ejercicio con un agente autorizado y una herramienta de archivos disponible en tu entorno.</p><div class="lab-toolbar"><button class="btn primary" id="l3-materials" type="button">Descargar carpeta de práctica (.zip)</button></div></section>
+      <section class="lab-panel"><h3>Del caos a una carpeta revisable</h3><p><strong>Ensayo programado, sin LLM.</strong> Las acciones de esta pantalla solo cambian una carpeta virtual guardada en este navegador. No acceden a tu ordenador, GitHub ni tus documentos personales.</p><p>Puedes descargar una carpeta real de práctica y la skill para repetir el ejercicio con un agente autorizado y una herramienta de archivos disponible en tu entorno.</p><div class="lab-toolbar"><button class="btn primary" id="l3-materials" type="button">Descargar carpeta de práctica (.zip)</button></div><details class="lab3-anatomy" id="l3-anatomy"><summary>Anatomía del agente</summary><p>Un agente real combina estas piezas para alcanzar un objetivo. Aquí las representamos con reglas fijas: esta pantalla no contiene un LLM que elija acciones.</p><div class="lab3-parts"><div class="lab3-part"><strong>LLM</strong><span>Usa el contexto para proponer el siguiente paso.</span></div><div class="lab3-part"><strong>Instrucciones</strong><span>Definen objetivo, límites y procedimiento.</span></div><div class="lab3-part"><strong>Tools</strong><span>Ejecutan operaciones y devuelven resultados.</span></div><div class="lab3-part"><strong>Contexto y estado</strong><span>Archivos, resultados y tareas pendientes.</span></div><div class="lab3-part"><strong>Loop</strong><span>Proponer, ejecutar, observar y verificar; después corregir o parar.</span></div></div><p class="small"><strong>Skill:</strong> receta reutilizable. <strong>Plugin o conector:</strong> integración que aporta capacidades. <strong>MCP:</strong> protocolo para conectarlas; no es un modelo ni concede permisos.</p><h4>Traza didáctica del ensayo</h4><p class="small">Usa los controles existentes. La traza refleja sus acciones virtuales, no una ejecución de IA.</p><ol id="l3-trace" class="lab3-trace" aria-live="polite"></ol><p><a href="materiales/Demostracion_agente_real.md" target="_blank" rel="noopener noreferrer">Ver una ejecución real documentada</a></p><p class="small">Distingue tu ejecución propia, una demostración que observas y este ensayo simulado.</p></details></section>
       <section class="lab-panel"><div class="lab3-heading"><h3>1 · Inspecciona los 10 originales</h3><span class="lab3-pill">Originales de solo lectura</span></div><div class="lab3-files">${files.map(f=>`<details class="lab3-file"><summary>${esc(f.name)}</summary><pre>${esc(f.content)}</pre></details>`).join('')}</div></section>
       <section class="lab-panel"><h3>2 · Define el trabajo y la herramienta</h3><p><strong>Objetivo:</strong> clasificar los 10 archivos en una copia de salida, conservar su contenido y dejar un manifiesto que permita revisar cada acción.</p><p class="small">Un plugin o conector aporta una capacidad, como leer archivos. Una skill describe un procedimiento reutilizable. El loop repite observar, actuar y comprobar hasta cumplir el objetivo o alcanzar un límite.</p><label class="field"><span><input type="checkbox" id="l3-lower" ${state.lowercase?'checked':''}> Normalizar nombres a minúsculas y guiones bajos</span></label><p class="small">Reglas: SVG → imágenes; CSV → datos; MD → documentos; HTML → web; TXT → notas, salvo información ambigua → revisar. Se propone antes de aplicar y se hacen copias, conservando el origen.</p><div class="lab-toolbar"><button class="btn primary" type="button" id="l3-propose">Proponer plan (dry-run)</button><button class="btn" type="button" id="l3-apply">Aplicar copia virtual</button><button class="btn" type="button" id="l3-undo">Deshacer aplicación</button></div><div id="l3-status" class="lab3-state" aria-live="polite"></div></section>
       <section class="lab-panel"><h3>3 · Revisa antes de actuar</h3><p class="small">El destino se puede cambiar para comprobar cómo una decisión afecta a la verificación. «Revisar» conserva los casos cuya intención no está clara.</p><div id="l3-proposal"></div></section>
@@ -72,6 +73,26 @@ window.COURSE_LABS[3] = {
       return {ok:issues.length===0,issues,checks:['Originales conservados: 10 de 10 (solo lectura).','Copias existentes: '+state.applied.length+' de 10.','Ciclos de corrección usados: '+state.repairs+' de 2.']};
     }
     /**
+     * Representa las etapas observables del ensayo sin atribuir decisiones a un LLM.
+     * Sin parámetros: consulta el estado virtual y la última verificación mostrada.
+     * Generated by ChatGPT, owner Seachad - (FGV).
+>>> renderAgentTrace();
+     */
+    function renderAgentTrace(){
+      const first=state.applied&&state.applied[0];
+      const checked=state.applied?container.querySelector('#l3-checks strong'):null;
+      const stages=[
+        ['Objetivo','Conservar los 10 originales y crear una copia revisable de cada uno.'],
+        ['Instrucciones / skill','Clasificar según las reglas; conservar dudas; máximo dos correcciones.'],
+        ['Tool simulada',state.applied?'Copiar: existen '+state.applied.length+' salidas virtuales.':state.proposal?'Propuesta preparada. La copia virtual aún no se ha aplicado.':'Sin propuesta ni copia virtual.'],
+        ['Observación',first?'Salida observada en el ensayo: '+first.path+'.':'Todavía no hay una salida que observar.'],
+        ['Verificación',checked?checked.textContent+'. Correcciones utilizadas: '+state.repairs+' de 2.':'Pendiente: usa «Verificar resultado» después de aplicar.']
+      ];
+      let html='';
+      for(const stage of stages)html+='<li><strong>'+esc(stage[0])+'</strong><span>'+esc(stage[1])+'</span></li>';
+      container.querySelector('#l3-trace').innerHTML=html;
+    }
+    /**
      * Actualiza vistas y persiste el estado de la simulación.
      * Generated by ChatGPT, owner Seachad - (FGV).
 >>> refresh();
@@ -84,6 +105,7 @@ window.COURSE_LABS[3] = {
       container.querySelector('#l3-output').innerHTML=state.applied?`<div class="lab3-tablewrap"><table class="lab3-table"><thead><tr><th>Copia de salida</th><th>Contenido</th></tr></thead><tbody>${state.applied.map(f=>`<tr><td>${esc(f.path)}</td><td>${f.content.length} caracteres conservados</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">La carpeta de salida está vacía.</p>';
       container.querySelector('#l3-log').innerHTML=state.log.map(line=>'<li>'+esc(line)+'</li>').join('');
       container.querySelector('#l3-skill').value=skillText();
+      renderAgentTrace();
       ctx.set('lab3',state);
     }
     /**
@@ -92,7 +114,7 @@ window.COURSE_LABS[3] = {
      * Generated by ChatGPT, owner Seachad - (FGV).
 >>> showChecks(true);
      */
-    function showChecks(record){const result=validate();container.querySelector('#l3-checks').innerHTML=`<div class="lab3-state ${result.ok?'':'lab3-warning'}"><strong>${result.ok?'Verificación superada':'Hay algo que revisar'}</strong><ul>${result.checks.concat(result.issues).map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>`;if(record){state.log.push(result.ok?'Verificación: copias y clasificación correctas.':'Verificación: '+result.issues.join(' '));refresh();}}
+    function showChecks(record){const result=validate();container.querySelector('#l3-checks').innerHTML=`<div class="lab3-state ${result.ok?'':'lab3-warning'}"><strong>${result.ok?'Verificación superada':'Hay algo que revisar'}</strong><ul>${result.checks.concat(result.issues).map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>`;renderAgentTrace();if(record){state.log.push(result.ok?'Verificación: copias y clasificación correctas.':'Verificación: '+result.issues.join(' '));refresh();}}
     /**
      * Aplica el plan a una copia virtual manteniendo inmutables los originales.
      * Generated by ChatGPT, owner Seachad - (FGV).
@@ -151,6 +173,7 @@ window.COURSE_LABS[3] = {
         case 'l3-skill-download':ctx.download('SKILL.md',skillText(),'text/markdown');break;
         case 'l3-materials':ctx.download('Carpeta_practica_agente.zip',makeZip([{name:'LEEME.txt',content:'Material ficticio del curso SEACHAD.\nExtrae la carpeta entrada y trabaja con una copia.\nPide a un agente con herramientas de archivos que lea SKILL.md y actúe solo sobre esta carpeta.\nNo borres ni sobrescribas originales.\nEl laboratorio web simula acciones; este ZIP sí contiene archivos reales de práctica.'},{name:'SKILL.md',content:skillText()},...files.map(f=>({name:'entrada/'+f.name,content:f.content}))]),'application/zip');break;
       }
+      renderAgentTrace();
     }
     container.addEventListener('click',onClick);
     container.querySelector('#l3-lower').addEventListener('change',event=>{state.lowercase=event.target.checked;state.proposal=null;state.message='Regla actualizada: prepara un nuevo dry-run. La copia aplicada, si existe, conserva su estado anterior.';refresh();});
