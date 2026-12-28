@@ -2,7 +2,7 @@
 
 **Cinco días, cinco proyectos, cinco horas.** Cada sesión tiene seis píldoras de diez minutos: dos para entender, seis para practicar y dos para revisar.
 
-Abre [index.html](index.html). Cada pantalla muestra una idea, un diagrama y una acción. Pulsa **Entender mejor** para ampliar; en **Conceptos y materiales** encontrarás definiciones, ejemplos y confusiones frecuentes. Cada hora permite descargar su presentación con explicaciones en las notas.
+Abre [index.html](index.html). Cada pantalla muestra una idea, un icono estable, un diagrama y una acción. Pulsa **Entender mejor** para ampliar; en **Conceptos y materiales** encontrarás definiciones, ejemplos y confusiones frecuentes. Cada hora permite descargar su presentación con explicaciones en las notas.
 
 | Día | Proyecto | Qué aprenderás a explicar |
 | --- | --- | --- |
@@ -19,6 +19,14 @@ Empieza con ChatGPT Free. Antes del día 3, prepara GitHub Free, VS Code y Copil
 Los HTML contienen prácticas programadas, sin un LLM conectado. Los dos primeros días llevas texto al chat; desde el tercero puedes observar un agente real actuando sobre archivos ficticios. Si falta acceso o cuota, utiliza la demostración real registrada y el simulador identificado. En **Mi cuaderno**, registra qué hiciste y una prueba.
 
 Cada día comienza con tres preguntas y termina con tres preguntas, tres explicaciones propias y la entrega. Todo está incluido en la hora. Guarda el cuaderno y los archivos al terminar.
+
+## Verlo para entenderlo
+
+- [Explorador en español](exploradores/index.html): tokens, contexto y recorrido de una LLM, con controles y explicaciones desplegables. Es una ilustración educativa; no llama a una API.
+- En **Conceptos**, cada ficha ofrece **Leer una explicación** y, cuando aporta valor, **Explorar**. Los enlaces indican idioma y proponen una pequeña prueba.
+- [El juego, versión a versión](juego/index.html): V1 reto, V2 equipos y reloj, V3 guardado y regla +2, V4 salas. Se conserva cada versión para comparar lo que cambia.
+
+La base editable de la hora 5 sigue siendo Juego_base.html, de un punto por acierto. Las cuatro versiones son ejemplos de evolución que puedes jugar y descargar. V4 funciona como demo local hasta que el docente configure el backend V4 incluido; Pages por sí solo no sincroniza dispositivos.
 
 ## Materiales y publicación
 

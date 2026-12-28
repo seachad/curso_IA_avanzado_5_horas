@@ -1,0 +1,425 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Palabras en equipo V4: Cliente preparado para crear y unirse a una sala real."><title>V4 · Salas conectadas · Palabras en equipo</title><style>:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#17263a;--muted:#526477;--paper:#f5f4ef;--accent:#f2a47c;--line:#cfdadd;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}a{color:#145876;text-underline-offset:.2em}button,input,textarea,select{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button,a{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #006fbb;outline-offset:3px}[hidden]{display:none!important}.masthead{background:#122136;color:#fff;padding:1rem max(1rem,calc((100vw - 1060px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem}.masthead a{color:white;text-decoration:none}.brand{font-weight:850;font-size:.78rem;letter-spacing:.13em}.masthead .small{color:#d5e0e8}.tag{display:inline-flex;background:var(--accent);padding:.25rem .65rem;border-radius:20px;font-size:.75rem;font-weight:800;color:#17263a}main{max-width:1060px;margin:auto;padding:1.2rem 1rem 2rem}h1{font-size:clamp(2rem,4.7vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.4rem 0 .7rem}h2{font-size:1.4rem;line-height:1.2;margin:0 0 .8rem}h3{font-size:1.06rem;margin:.5rem 0}p{margin:.5rem 0 1rem}.subtitle{font-size:1.04rem;max-width:48rem;color:#42586b}.version-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}.version-nav a{border:1px solid #bacbd3;border-radius:9px;padding:.5rem .75rem;text-decoration:none;color:#284457;font-weight:700;font-size:.84rem;background:#fff}.version-nav a[aria-current=page]{background:#18344c;color:white;border-color:#18344c}.version-help{background:#edf3f4;border:1px solid #c8d8dd;border-radius:12px;margin:1rem 0 1.3rem}.version-help>summary{cursor:pointer;font-weight:750;padding:.8rem 1rem}.version-help>div{padding:0 1rem 1rem}.version-help p{font-size:.92rem}.version-help p:last-child{margin-bottom:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin:1rem 0}.two-columns{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem}.two-columns .panel{margin:0}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.panel label{display:block;font-weight:700;font-size:.9rem;margin:.8rem 0 .3rem}.panel input,.panel select,.panel textarea{display:block;width:100%;border:1px solid #b6c8d0;border-radius:9px;padding:.65rem;background:#fff;color:var(--ink);min-height:44px}.panel textarea{resize:vertical;min-height:130px}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .95rem;border:1px solid #b7c8cf;border-radius:10px;background:#fff;color:#203e51;font-weight:700;text-decoration:none;line-height:1.3;min-height:44px}button:hover,.btn:hover{border-color:#637e8d;background:#edf3f5}button.primary,.btn.primary{background:#18344c;border-color:#18344c;color:#fff}.large{padding:.8rem 1.1rem}.actions,.lab-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 .3rem}.centered{justify-content:center}.utility{justify-content:space-between;margin:1rem .1rem}.hint,.small{font-size:.84rem;color:var(--muted)}.notice{border-left:4px solid #3b7c82;padding:.8rem 1rem;margin:1rem 0;background:#e6f0ee;border-radius:8px;font-size:.91rem;overflow-wrap:anywhere}.players{list-style:none;padding:0;margin:0 0 1.1rem}.players li{display:flex;justify-content:space-between;gap:.6rem;padding:.65rem 0;border-bottom:1px solid #e1e8eb}.players small{display:block;color:var(--muted);font-size:.79rem}.count{align-self:center;background:#edf3f4;border-radius:7px;padding:.2rem .5rem;font-size:.8rem}.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1rem 0}.scoreboard>div{background:#e8eef0;border-radius:13px;padding:.65rem 1rem}.scoreboard .coral{background:#f8e1d6}.scoreboard .blue{background:#dce7f8}.scoreboard small{display:block;font-weight:700;font-size:.76rem}.scoreboard strong{font-size:1.8rem;line-height:1.15}.play{text-align:center;padding:1.7rem 1rem}.player-turn{color:#405a6b;margin:0 0 1rem}.clock{font-weight:850;font-size:2.4rem;margin:.2rem 0 .8rem;line-height:1.1;font-variant-numeric:tabular-nums}.word-card{border:1px solid #bbced7;background:linear-gradient(140deg,#f6f9fa,#e9f2f1);border-radius:16px;padding:1.7rem .8rem;font-weight:850;font-size:clamp(1.8rem,5vw,3rem);overflow-wrap:anywhere;letter-spacing:-.03em}.hidden-word{font-weight:500;color:#677c89;font-size:1.2rem;letter-spacing:0}.result-number{font-size:3rem;font-weight:850;margin:.5rem 0}.eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.page-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #cfdadd;padding:1rem 0;margin-top:1.5rem;font-size:.8rem;color:var(--muted)}.game-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.version-card{background:white;border:1px solid var(--line);border-radius:18px;padding:1.25rem}.version-card h2{margin:.8rem 0 .5rem}.version-card .mini-icon{width:50px;height:50px;background:var(--accent);border-radius:14px;display:grid;place-items:center}.mini-icon svg{width:28px;height:28px;stroke:#173449;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.version-card p{color:#425a6c;min-height:3rem;font-size:.94rem}.version-card .actions{margin-top:1rem}.progression{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.2rem 0}.progression span{padding:.6rem;border-radius:9px;background:#e9eff1;font-size:.8rem;font-weight:650;text-align:center}.progression b{display:block;color:#264c66}.scope{font-size:.91rem;color:#40586b}.g5-layout .lab-panel{border:1px solid var(--line);border-radius:14px;background:white;padding:1rem;margin:1rem 0}.g5-layout .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g5-layout .lab-panel input,.g5-layout .lab-panel select,.g5-layout .lab-panel textarea{width:100%}.g5-layout .status{padding:.75rem;background:#edf2f5;border-radius:8px}.g5-modes [aria-pressed=true]{color:#17263a!important}.g5-layout .muted{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:680px){main{padding:1rem .8rem}.masthead{padding:1rem .8rem}.brand{font-size:.7rem}.masthead .small{font-size:.75rem}.two-columns,.settings-grid,.game-gallery,.g5-layout .lab-grid{grid-template-columns:1fr}.panel{padding:1rem}.version-nav{gap:.35rem}.version-nav a{flex:1;padding:.55rem .35rem;text-align:center;font-size:.78rem}.scoreboard{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.word-card{padding:1.6rem .7rem}.progression{grid-template-columns:1fr 1fr}.version-card p{min-height:0}.play .actions>button{flex:1 1 43%}.page-footer{font-size:.76rem}.utility{justify-content:flex-start}.utility button{font-size:.8rem}}
+</style></head><body style="--accent:#C2A6E5"><header class="masthead"><a class="brand" href="../index.html">SEACHAD · IA EN ACCIÓN</a><a class="small" href="index.html">Ver la evolución del juego</a></header><main><span class="tag">VERSIÓN 4 · +2 POR ACIERTO</span><h1>Salas conectadas</h1><p class="subtitle">Cliente preparado para crear y unirse a una sala real.</p><nav class="version-nav" aria-label="Versiones del juego"><a href="v1.html">V1 · Reto</a><a href="v2.html">V2 · Equipos</a><a href="v3.html">V3 · Guardar</a><a href="v4.html" aria-current="page">V4 · Salas</a></nav><details class="version-help"><summary>Qué añade esta versión</summary><div><p>La versión conectada usa un servidor para compartir jugadores, reloj y puntos. El cliente conserva el código y su identidad.</p><p><strong>Conceptos:</strong> Cliente/servidor, herramientas, permisos y estado compartido.</p><p><strong>Prueba:</strong> Juega en demo. Con servidor, comprueba desde dos clientes que comparten marcador y que solo la persona activa recibe la palabra.</p></div></details><p class="scope">La demo local ya se puede jugar. Las salas entre dispositivos requieren desplegar el backend V4 incluido y configurar su URL. No hay servidor activo configurado en esta entrega.</p><div id="adapterMessage" role="status" class="notice" hidden></div><div id="gameMount"></div><footer class="page-footer"><a href="v3.html">← V3</a><a href="v4.html" download="Palabras_v4.html">Descargar esta versión</a><a href="index.html">Comparar las versiones</a></footer><p class="hint">Usa apodos ficticios. Las partidas no llaman a una IA ni consumen tokens.</p></main><script id="game-config" type="application/json">{"version": 4, "points": 2, "title": "Salas conectadas"}</script><script>/* Laboratorio 5. Autónomo por defecto; multijugador solo al configurar el backend. */
+window.COURSE_LABS = window.COURSE_LABS || {};
+window.COURSE_LABS[5] = {
+  cleanup: null,
+  /**
+  Monta el laboratorio de juego y persistencia.
+  @param {HTMLElement} container Elemento donde se pinta el laboratorio.
+  @param {object} ctx Utilidades get/set, download, escape y toast; standalone oculta el enlace de descarga del curso.
+  Generated by ChatGPT, owner Seachad - (FGV)
+  >>> window.COURSE_LABS[5].mount(document.querySelector('#lab'), ctx);
+  */
+  mount(container, ctx) {
+    this.unmount();
+    const esc = ctx.escape;
+    let mode = ctx.get('game.mode', 'local');
+    let local = ctx.get('game.local', null);
+    let connection = ctx.get('game.connection', {url:'',code:'',token:''});
+    let remote = null;
+    let pending = ctx.get('game.pending', null);
+    let stopped = false;
+    let busy = false;
+    let polling = false;
+    let error = '';
+    let serverOffset = 0;
+    let draftWords = '';
+    let draftPlayer = '';
+    let clockHandle;
+    let pollHandle;
+    const labels = ['Coral','Azul'];
+    const samples = [['Koala','Volcán','Tostadora','Satélite','Unicornio'],['Helado','Robot','Tiburón','Castillo','Palomitas']];
+
+    /**
+    Crea un identificador de acción o jugador, sin requerir red.
+    @returns {string} Identificador único de práctica.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> const id = uid();
+    */
+    function uid() { return 'a'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join(''); }
+
+    /**
+    Guarda la demo local y su revisión.
+    @returns {void} Persiste en el navegador.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> saveLocal();
+    */
+    function saveLocal() { if(local) { local.revision += 1; ctx.set('game.local',local); } }
+
+    /**
+    Lee un control dentro del laboratorio.
+    @param {string} id Identificador HTML sin almohadilla.
+    @param {string} fallback Valor cuando no existe.
+    @returns {string} Valor actual.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> field('g5-nickname', 'Luna');
+    */
+    function field(id,fallback='') { return container.querySelector(`#${id}`)?.value ?? fallback; }
+
+    /**
+    Conserva el borrador mientras una actualización de sala cambia la interfaz.
+    @returns {void} Actualiza variables del laboratorio.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> rememberDraft();
+    */
+    function rememberDraft() { if(container.querySelector('#g5-words')) draftWords=field('g5-words'); if(container.querySelector('#g5-player')) draftPlayer=field('g5-player'); }
+
+    /**
+    Resume la demo local con la misma forma que la vista del servidor.
+    @returns {object|null} Vista para pintar.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> const view = localView();
+    */
+    function localView() {
+      if(!local) return null;
+      const activeId=local.order[local.turnIndex] || null;
+      return {code:'LOCAL',revision:local.revision,status:local.status,config:local.config,scores:local.scores,hostId:local.players[0]?.id,myId:activeId || local.players[0]?.id,activePlayerId:activeId,players:local.players.map((p)=>({id:p.id,nickname:p.nickname,team:p.team,wordCount:p.words.length})),remaining:local.deck.length,total:local.players.reduce((sum,p)=>sum+p.words.length,0),deadline:local.deadline,word:local.status==='playing' && local.reveal ? local.deck[0] : null,myWords:[]};
+    }
+
+    /**
+    Valida la dirección explícitamente proporcionada por el docente.
+    @param {string} raw URL del Worker.
+    @returns {string} Origen normalizado sin barra final.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> validateUrl('https://mi-juego.example.workers.dev');
+    */
+    function validateUrl(raw) {
+      let url;
+      try { url=new URL(raw.trim()); } catch { throw new Error('Introduce la URL del Worker que ha desplegado el docente'); }
+      const localHost=['localhost','127.0.0.1'].includes(url.hostname);
+      if(url.username || url.password || (url.protocol!=='https:' && !(url.protocol==='http:' && localHost))) throw new Error('Usa HTTPS; HTTP solo se permite para localhost');
+      if(url.pathname!=='/' || url.search || url.hash) throw new Error('Introduce solo el origen del servidor, sin ruta ni parámetros');
+      return url.origin;
+    }
+
+    /**
+    Llama a la API configurada con un tiempo máximo de espera.
+    @param {string} path Ruta API.
+    @param {object|null} body Objeto POST; null para GET.
+    @param {boolean} authenticated Si se envía la identidad local.
+    @returns {Promise<object>} JSON recibido.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> await request('/health', null, false);
+    */
+    async function request(path,body=null,authenticated=true) {
+      const base=validateUrl(connection.url);
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),9000);
+      try {
+        const headers={'Content-Type':'application/json'};
+        if(authenticated && connection.token) headers.Authorization=`Bearer ${connection.token}`;
+        const response=await fetch(base+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,signal:controller.signal,cache:'no-store'});
+        const data=await response.json();
+        if(!response.ok) { const failure=new Error(data.error || `Error HTTP ${response.status}`); failure.confirmed=true; throw failure; }
+        return data;
+      } catch(failure) {
+        if(failure.name==='AbortError') throw new Error('El servidor no respondió a tiempo. Puedes reintentar la misma acción.');
+        if(failure instanceof TypeError) throw new Error('No hay conexión con el servidor. Revisa URL, despliegue y ALLOWED_ORIGINS.');
+        throw failure;
+      } finally { clearTimeout(timeout); }
+    }
+
+    /**
+    Recibe una vista nueva sin retroceder su versión.
+    @param {object} room Vista filtrada del servidor.
+    @returns {void} Guarda la hora del servidor y repinta si cambió.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> receive(data.room);
+    */
+    function receive(room) {
+      if(room && (room.version!==4 || room.config?.pointsPerCorrect!==2)) throw new Error('Servidor incompatible: esta versión requiere el backend V4 con dos puntos por acierto.');
+      if(!room || (remote && room.revision<remote.revision)) return;
+      const changed=!remote || room.revision!==remote.revision;
+      serverOffset=room.serverNow-Date.now(); remote=room;
+      if(changed) { rememberDraft(); render(); }
+      updateClock();
+    }
+
+    /**
+    Actualiza el estado compartido sin enviar acciones de juego.
+    @returns {Promise<void>} Resultado de lectura.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> await refresh();
+    */
+    async function refresh() {
+      if(stopped || mode!=='server' || !connection.token || !connection.code || polling || busy) return;
+      polling=true;
+      try { const data=await request(`/rooms/${connection.code}`); if(stopped) return; error=''; receive(data.room); }
+      catch(failure) { if(!stopped) { error=failure.message; const target=container.querySelector('#g5-message'); if(target) target.textContent=error; } }
+      finally { polling=false; }
+    }
+
+    /**
+    Ejecuta una acción remota manteniendo su ID si la conexión se interrumpe.
+    @param {string} type Nombre de acción.
+    @param {object} extra Datos adicionales.
+    @returns {Promise<void>} Vista actualizada o aviso.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> await remoteAction('correct');
+    */
+    async function remoteAction(type,extra={}) {
+      if(busy) return;
+      if(pending && type!=='retry') { error='Hay una acción pendiente. Reinténtala antes de enviar otra.'; render(); return; }
+      const action=type==='retry'?pending:{type,...extra,actionId:uid()};
+      if(!action) return;
+      pending=action; ctx.set('game.pending',pending); busy=true; rememberDraft(); render();
+      try {
+        const data=await request(`/rooms/${connection.code}/action`,action);
+        if(stopped) return;
+        pending=null; ctx.set('game.pending',null); error=''; receive(data.room);
+      } catch(failure) { error=failure.message; if(failure.confirmed) { pending=null; ctx.set('game.pending',null); } }
+      finally { busy=false; if(!stopped) render(); }
+    }
+
+    /**
+    Crea una demo persistente con reglas elegidas.
+    @param {boolean} withSample Si incluye dos participantes y palabras de ejemplo.
+    @returns {void} Guarda el nuevo juego local.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> createLocal(true);
+    */
+    function createLocal(withSample=false) {
+      const config={wordsPerPlayer:Number(field('g5-count','3')),turnSeconds:Number(field('g5-seconds','45')),pointsPerCorrect:2};
+      const name=(field('g5-name','Luna').trim() || 'Luna').slice(0,18);
+      local={schema:1,revision:0,status:'lobby',config,players:[{id:uid(),nickname:name,team:Number(field('g5-team','0')),words:[]}],scores:[0,0],deck:[],order:[],turnIndex:0,deadline:null,reveal:false};
+      if(withSample) { local.players[0].nickname='Luna'; local.players[0].team=0; local.players[0].words=samples[0].slice(0,config.wordsPerPlayer); local.players.push({id:uid(),nickname:'Rayo',team:1,words:samples[1].slice(0,config.wordsPerPlayer)}); }
+      draftPlayer=local.players[0].id; draftWords=local.players[0].words.join('\n'); saveLocal(); error=''; render();
+    }
+
+    /**
+    Cambia el turno local conservando las palabras pendientes.
+    @returns {void} Actualiza el estado de la demo.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> nextLocalTurn();
+    */
+    function nextLocalTurn() { local.status='ready'; local.turnIndex=(local.turnIndex+1)%local.order.length; local.deadline=null; local.reveal=false; saveLocal(); render(); }
+
+    /**
+    Ejecuta una transición del modo de dispositivo compartido.
+    @param {string} type Acción elegida.
+    @returns {void} Guarda y repinta el juego.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> localAction('begin_turn');
+    */
+    function localAction(type) {
+      if(!local) return;
+      error='';
+      if(type==='add') {
+        const name=field('g5-add-name').trim().slice(0,18);
+        if(name.length<2 || /[<>]/.test(name)) throw new Error('Escribe un apodo de 2 a 18 caracteres, sin etiquetas');
+        if(local.players.length>=12) throw new Error('Máximo 12 participantes');
+        if(local.players.some((p)=>p.nickname.toLowerCase()===name.toLowerCase())) throw new Error('Elige otro apodo');
+        local.players.push({id:uid(),nickname:name,team:Number(field('g5-add-team','1')),words:[]});
+      } else if(type==='submit_words') {
+        const player=local.players.find((p)=>p.id===field('g5-player'));
+        const words=field('g5-words').split(/[\n,]/).map((w)=>w.trim()).filter(Boolean);
+        if(words.length!==local.config.wordsPerPlayer || words.some((w)=>w.length>40)) throw new Error(`Escribe exactamente ${local.config.wordsPerPlayer} palabras, una por línea (máximo 40 caracteres por palabra)`);
+        if(new Set(words.map((w)=>w.toLowerCase())).size!==words.length) throw new Error('Evita repetir una palabra dentro de tu lista');
+        player.words=words; draftWords=words.join('\n');
+      } else if(type==='start') {
+        if(local.players.length<2 || !local.players.some((p)=>p.team===0) || !local.players.some((p)=>p.team===1)) throw new Error('Añade al menos un jugador por equipo');
+        if(local.players.some((p)=>p.words.length!==local.config.wordsPerPlayer)) throw new Error('Faltan palabras de algún participante');
+        const a=local.players.filter((p)=>p.team===0),b=local.players.filter((p)=>p.team===1);
+        local.order=[]; for(let i=0;i<Math.max(a.length,b.length);i+=1) { if(a[i])local.order.push(a[i].id); if(b[i])local.order.push(b[i].id); }
+        local.deck=local.players.flatMap((p)=>p.words);
+        for(let i=local.deck.length-1;i>0;i-=1) { const j=Math.floor(Math.random()*(i+1)); [local.deck[i],local.deck[j]]=[local.deck[j],local.deck[i]]; }
+        local.status='ready'; local.turnIndex=0; local.scores=[0,0]; local.reveal=false;
+      } else if(type==='begin_turn') { local.status='playing'; local.deadline=Date.now()+local.config.turnSeconds*1000; local.reveal=true;
+      } else if(type==='pause' && local.status==='playing') { local.pausedRemainingMs=Math.max(0,local.deadline-Date.now()); local.status='paused'; local.deadline=null; local.reveal=false;
+      } else if(type==='resume' && local.status==='paused') { local.status='playing'; local.deadline=Date.now()+local.pausedRemainingMs; local.pausedRemainingMs=null; local.reveal=true;
+      } else if(type==='correct') {
+        if(local.status!=='playing' || Date.now()>=local.deadline) { nextLocalTurn(); return; }
+        const player=local.players.find((p)=>p.id===local.order[local.turnIndex]);
+        local.scores[player.team]+=2; local.deck.shift();
+        if(!local.deck.length) { local.status='results'; local.deadline=null; local.reveal=false; }
+      } else if(type==='pass') { if(local.deck.length>1)local.deck.push(local.deck.shift());
+      } else if(type==='end_turn') { nextLocalTurn(); return;
+      } else if(type==='finish') { local.status='results'; local.deadline=null; local.reveal=false;
+      } else if(type==='reset') { local.status='lobby'; local.players.forEach((p)=>{p.words=[];}); local.scores=[0,0]; local.deck=[]; local.order=[]; local.turnIndex=0; local.deadline=null; local.reveal=false; draftWords='';
+      } else if(type==='reveal') { local.reveal=!local.reveal; }
+      saveLocal(); render();
+    }
+
+    /**
+    Actualiza únicamente el contador; no borra campos que se están escribiendo.
+    @returns {void} Actualiza texto y el vencimiento local.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> updateClock();
+    */
+    function updateClock() {
+      const view=mode==='local'?localView():remote;
+      if(!view || view.status!=='playing') return;
+      const now=Date.now()+(mode==='server'?serverOffset:0);
+      const remaining=Math.max(0,Math.ceil((view.deadline-now)/1000));
+      const timer=container.querySelector('#g5-clock');
+      if(timer) timer.textContent=`${remaining} s`;
+      if(mode==='local' && remaining===0) nextLocalTurn();
+    }
+
+    /**
+    Construye las opciones de configuración inicial.
+    @returns {string} HTML de controles etiquetados.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> settings();
+    */
+    function settings() {
+      return `<div class="lab-grid"><label class="field">Palabras por persona<select id="g5-count" class="select"><option value="3">3 palabras</option><option value="5">5 palabras</option></select></label><label class="field">Duración del turno<select id="g5-seconds" class="select"><option value="30">30 segundos</option><option value="45" selected>45 segundos</option><option value="60">60 segundos</option></select></label></div>`;
+    }
+
+    /**
+    Construye el formulario de conexión o inicio local.
+    @returns {string} HTML de inicio.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> setupHtml();
+    */
+    function setupHtml() {
+      return `<section class="lab-panel"><h3>${mode==='local'?'Preparar el dispositivo compartido':'Conectar con el servidor del aula'}</h3>${mode==='server'?`<label class="field">URL del Worker<input id="g5-url" class="input" type="url" placeholder="https://aula-ia-palabras.tu-cuenta.workers.dev" value="${esc(connection.url)}"></label><p class="small muted">Usa la URL HTTPS del docente. Al crear o unirte, envías tu apodo y equipo.</p>`:''}<div class="lab-grid"><label class="field">${mode==='local'?'Primer apodo':'Tu apodo'}<input id="g5-name" class="input" maxlength="18" value="Luna" autocomplete="off"></label><label class="field">Equipo<select id="g5-team" class="select"><option value="0">Coral</option><option value="1">Azul</option></select></label></div>${settings()}<div class="lab-toolbar"><button class="btn primary" data-g5="create" ${busy?'disabled':''}>${mode==='local'?'Crear demo':'Crear sala'}</button>${mode==='local'?'<button class="btn" data-g5="sample">Cargar ejemplo con 2 jugadores</button>':''}</div>${mode==='server'?`<hr><label class="field">Código para unirte a una sala<input id="g5-code" class="input" maxlength="6" placeholder="ABC234" autocomplete="off" style="text-transform:uppercase"></label><button class="btn" data-g5="join" ${busy?'disabled':''}>Unirme con el código</button><p class="small">La sala fija las reglas. Este navegador conserva tu identidad. Sin clave de IA.</p>`:''}</section>`;
+    }
+
+    /**
+    Dibuja jugadores, palabras y controles de la sala de espera.
+    @param {object} view Vista actual de la partida.
+    @returns {string} HTML del vestíbulo.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> lobbyHtml(view);
+    */
+    function lobbyHtml(view) {
+      const localMode=mode==='local';
+      if(localMode && !local.players.some((p)=>p.id===draftPlayer)) draftPlayer=local.players[0].id;
+      const myWords=localMode?local.players.find((p)=>p.id===draftPlayer)?.words:view.myWords;
+      const words=draftWords || myWords?.join('\n') || '';
+      return `<div class="lab-grid"><section class="lab-panel"><h3>Sala de espera</h3><ul class="g5-players">${view.players.map((p)=>`<li><strong>${esc(p.nickname)}</strong><span>${labels[p.team]} · ${p.wordCount}/${view.config.wordsPerPlayer} palabras${p.id===view.hostId?' · anfitrión':''}</span></li>`).join('')}</ul>${localMode?`<label class="field">Apodo del siguiente participante<input id="g5-add-name" class="input" maxlength="18" placeholder="Rayo"></label><label class="field">Equipo<select id="g5-add-team" class="select"><option value="1">Azul</option><option value="0">Coral</option></select></label><button class="btn" data-g5="add">Añadir al dispositivo</button>`:'<p class="small muted">Comparte solo el código de sala. Cada móvil abre su propio enlace al módulo, introduce el mismo servidor y se une con un apodo.</p>'}</section><section class="lab-panel"><h3>Aportar palabras</h3>${localMode?`<label class="field">Ahora escribe<select id="g5-player" class="select">${local.players.map((p)=>`<option value="${esc(p.id)}" ${p.id===draftPlayer?'selected':''}>${esc(p.nickname)}</option>`).join('')}</select></label>`:''}<label class="field">${view.config.wordsPerPlayer} palabras, una por línea<textarea id="g5-words" class="textarea" rows="6" placeholder="Koala\nVolcán\nTostadora">${esc(words)}</textarea></label><button class="btn" data-g5="submit_words" ${busy?'disabled':''}>Guardar mis palabras</button><p class="small">Las listas se mezclan al empezar. Para que el reto sea más entretenido, elige objetos, animales o acciones.</p>${localMode || view.myId===view.hostId?'<button class="btn primary" data-g5="start">Empezar partida</button>':'<p class="status">El anfitrión inicia cuando todo el mundo esté listo.</p>'}</section></div>`;
+    }
+
+    /**
+    Construye la pantalla del turno y los resultados.
+    @param {object} view Estado del juego.
+    @returns {string} HTML del juego.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> gameHtml(view);
+    */
+    function gameHtml(view) {
+      const active=view.players.find((p)=>p.id===view.activePlayerId);
+      const mine=mode==='local' || view.myId===view.activePlayerId;
+      const host=mode==='local' || view.myId===view.hostId;
+      if(mode==='local' && view.status==='paused') return `<section class="lab-panel g5-stage"><h3>Demo en pausa</h3><p>${Math.ceil(local.pausedRemainingMs/1000)} s restantes</p><p>La palabra queda oculta. La sala conectada usa el reloj del servidor sin pausa manual.</p><button class="btn primary" data-g5="resume">Reanudar turno</button></section>`;
+      if(view.status==='results') {
+        const result=view.scores[0]===view.scores[1]?'¡Empate!':`Gana el equipo ${view.scores[0]>view.scores[1]?'Coral':'Azul'}`;
+        return `<section class="lab-panel g5-stage"><p class="pill">Resultados</p><h3>${result}</h3><p>Coral: ${view.scores[0]} · Azul: ${view.scores[1]}</p><p class="small">${view.remaining?`${view.remaining} palabras quedaron pendientes al cerrar.`:'Habéis resuelto todas las palabras.'}</p>${host?'<button class="btn primary" data-g5="reset">Nueva partida con estas personas</button>':''}<button class="btn" data-g5="export">Guardar informe de la prueba</button></section>`;
+      }
+      return `<section class="lab-panel g5-stage"><p class="pill">Turno de ${esc(active?.nickname || '…')} · ${labels[active?.team || 0]}</p>${view.status==='ready'?`<h3>Preparados para explicar</h3><p>${mode==='local'?'Pasa el dispositivo a esta persona. El resto mira hacia otro lado hasta que empiece a explicar.':'Solo el móvil de la persona activa recibirá la palabra.'}</p>${mine?'<button class="btn primary" data-g5="begin_turn">Estoy listo · empezar reloj</button>':'<p class="status">Esperando al jugador activo</p>'}`:`<div id="g5-clock" class="g5-clock" role="timer" aria-label="Tiempo restante">${view.config.turnSeconds} s</div><div class="g5-word" aria-live="polite">${view.word?esc(view.word):mine?'Palabra oculta':'Escucha e intenta adivinar'}</div><p class="small">Explica sin decir la palabra ni parte de ella. Un acierto suma 2 puntos al equipo; pasar la deja para después.</p>${mine?`<div class="lab-toolbar g5-center"><button class="btn primary" data-g5="correct" ${busy||(mode==='server'&&pending)?'disabled':''}>✓ Acertada</button><button class="btn" data-g5="pass" ${busy||(mode==='server'&&pending)?'disabled':''}>Pasar</button>${mode==='local'?`<button class="btn" data-g5="reveal">${local.reveal?'Ocultar':'Mostrar'} palabra</button>`:''}${mode==='local'?'<button class="btn" data-g5="pause">Pausar</button>':''}<button class="btn" data-g5="end_turn" ${busy||(mode==='server'&&pending)?'disabled':''}>Terminar turno</button></div>`:'<p class="status">La palabra está oculta en tu dispositivo</p>'}`}</section>${host?'<div class="lab-toolbar"><button class="btn" data-g5="finish">Cerrar y ver resultados</button></div>':''}`;
+    }
+
+    /**
+    Dibuja la interfaz completa con controles accesibles y estado explícito.
+    @returns {void} Actualiza el contenedor del laboratorio.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> render();
+    */
+    function render() {
+      if(stopped) return;
+      const view=mode==='local'?localView():remote;
+      const gameDownload=ctx.standalone?'':'<p><a class="btn" href="materiales/Juego_base.html" download="Juego_base.html">Descargar Juego_base.html</a></p>';
+      const stateForInspection=view?{status:view.status,code:view.code,revision:view.revision,players:view.players.map((p)=>({apodo:p.nickname,equipo:labels[p.team],palabras:p.wordCount})),scores:view.scores,remaining:view.remaining,deadline:view.deadline,wordVisible:Boolean(view.word)}:null;
+      container.innerHTML=`<style>.g5-modes{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}.g5-modes [aria-pressed=true]{background:var(--accent,#8350d6);color:#fff}.g5-score{display:flex;gap:1rem;flex-wrap:wrap;font-size:1.15rem;font-weight:700;margin:1rem 0}.g5-score span{padding:.6rem 1rem;border-radius:12px;background:#eef0f7;color:#17233b}.g5-players{padding:0;list-style:none}.g5-players li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid #dfe4ec;flex-wrap:wrap}.g5-players span{font-size:.87rem}.g5-stage{text-align:center;padding:1.5rem!important}.g5-clock{font:800 2.8rem/1.2 system-ui;margin:.6rem}.g5-word{font:800 clamp(1.7rem,5vw,3rem)/1.2 system-ui;padding:1.2rem;overflow-wrap:anywhere;min-height:5rem}.g5-center{justify-content:center}.g5-code{font:800 1.6rem/1.2 monospace;letter-spacing:.13em}.g5-error{color:#a12729;min-height:1.5rem;overflow-wrap:anywhere}.g5-inspect{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}.g5-hint{border-left:4px solid var(--accent,#8350d6);padding:.8rem 1rem;background:#f4f2fb;color:#17233b}.g5-bottom{margin-top:1.2rem}.g5-explanation>summary{cursor:pointer;font-weight:700;line-height:1.4;padding:.3rem 0}.g5-explanation>div{padding-top:.6rem}.g5-explanation[open]>summary{margin-bottom:.4rem}#g5-words{width:100%;box-sizing:border-box} .g5-layout label{display:grid;gap:.35rem;margin:.75rem 0} .g5-layout input,.g5-layout select,.g5-layout textarea{max-width:100%;padding:.65rem;border:1px solid #b7c1d0;border-radius:8px;font:inherit;background:#fff;color:#17233b}.g5-layout button{cursor:pointer}.g5-layout button:disabled{opacity:.55;cursor:wait}</style><div class="g5-layout"><div class="g5-modes" role="group" aria-label="Modo de juego"><button class="btn" data-g5="mode-local" aria-pressed="${mode==='local'}">Demo local · un dispositivo</button><button class="btn" data-g5="mode-server" aria-pressed="${mode==='server'}">Sala · varios dispositivos</button></div><p class="g5-hint">${mode==='local'?'<strong>Un dispositivo compartido.</strong> La partida se guarda en este navegador. Cada acierto suma 2.':'<strong>Varios dispositivos.</strong> Necesitáis el servidor del aula para compartir la partida.'}</p><details class="g5-explanation"><summary>Cómo funciona</summary><div>${mode==='local'?'<p><strong>Demo local por turnos.</strong> Todo queda en este navegador. No conecta móviles y no es una simulación de red. Practica crear, jugar y recuperar al recargar.</p>':'<p><strong>Multijugador real con backend.</strong> Esta web consulta el Worker del aula. Cada jugador conserva su identidad en el navegador; el servidor decide los turnos, puntos y palabras visibles.</p><p>El docente despliega la carpeta <code>backend_juego</code> incluida en el ZIP. Pages aloja esta pantalla; el Worker guarda y coordina las salas.</p><p>Al unirte se aplican las reglas de la sala. Conserva este navegador para recuperar tu identidad. No necesitas una clave de IA.</p>'}</div></details><p id="g5-message" class="g5-error" role="status">${esc(error)}</p>${pending && mode==='server'?`<div class="status"><p>Acción pendiente de confirmar: <strong>${esc(pending.type)}</strong>. El mismo identificador evita contarla dos veces.</p><button class="btn" data-g5="retry" ${busy?'disabled':''}>Reintentar acción pendiente</button></div>`:''}${view?`<div class="lab-toolbar"><span>Sala <strong class="g5-code">${esc(view.code)}</strong></span><span class="pill">${view.config.wordsPerPlayer} palabras/persona · ${view.config.turnSeconds} s</span><button class="btn" data-g5="export">Exportar prueba</button>${mode==='server'?'<button class="btn" data-g5="refresh">Actualizar</button><button class="btn" data-g5="disconnect">Salir de este navegador</button>':'<button class="btn" data-g5="new">Cambiar reglas / crear otra demo</button>'}</div><div class="g5-score"><span>Coral · ${view.scores[0]}</span><span>Azul · ${view.scores[1]}</span><span>${view.status==='lobby'?view.players.length+' participantes':view.remaining+' palabras pendientes'}</span></div>${view.status==='lobby'?lobbyHtml(view):gameHtml(view)}`:setupHtml()}<details class="lab-panel g5-explanation"><summary>Qué comprobar y dónde se guarda</summary><div><p><strong>V4 mantiene +2 por acierto.</strong> En demo, todo queda en este navegador. En sala, el servidor conserva jugadores, reloj y puntuación, y entrega la palabra solo al rol activo.</p><p>El reloj conectado sigue la hora del servidor. Recargar no concede un turno nuevo ni reinicia el tiempo. Al compartir un solo dispositivo no existe separación de secretos entre quienes lo miran.</p><p><strong>Prueba:</strong> 2 puntos con un acierto, 4 con dos distintos y 4 al pasar. En sala, revisa también un evento reenviado, otra identidad y la recuperación.</p><div class="actions"><a class="btn" href="Backend_V4.zip" download>Backend V4</a><a class="btn" href="backend_v4/README.md">Preparación del servidor</a></div><details><summary>Inspeccionar el estado público</summary><pre class="g5-inspect">${esc(JSON.stringify(stateForInspection||{status:'sin_partida'},null,2))}</pre></details><p class="small">La API conserva salas durante seis horas. El token de identidad permanece en este navegador y no se incluye en el informe descargado. No hay llamadas a LLM durante el juego.</p></div></details></div>`;
+      updateClock();
+    }
+
+    /**
+    Gestiona botones del laboratorio sin listeners duplicados.
+    @param {MouseEvent} event Click del usuario.
+    @returns {Promise<void>} Ejecuta la acción elegida.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> await clickHandler(event);
+    */
+    async function clickHandler(event) {
+      const button=event.target.closest('[data-g5]');
+      if(!button || !container.contains(button) || button.disabled) return;
+      const act=button.dataset.g5;
+      rememberDraft(); error='';
+      try {
+        if(act==='mode-local' || act==='mode-server') { mode=act==='mode-local'?'local':'server'; ctx.set('game.mode',mode); draftWords=''; render(); if(mode==='server')await refresh(); return; }
+        if(act==='new') { if(!confirm('Se sustituirá solo la demo guardada en este navegador. ¿Crear otra?'))return; local=null; ctx.set('game.local',null); draftWords=''; render(); return; }
+        if(act==='sample') { createLocal(true); return; }
+        if(act==='create' && mode==='local') { createLocal(false); return; }
+        if((act==='create' || act==='join') && mode==='server') {
+          const url=validateUrl(field('g5-url'));
+          const name=field('g5-name').trim(),team=Number(field('g5-team','0'));
+          if(name.length<2 || name.length>18) throw new Error('Usa un apodo de 2 a 18 caracteres');
+          const code=field('g5-code').trim().toUpperCase();
+          if(act==='join' && !/^[A-HJ-NP-Z2-9]{6}$/.test(code)) throw new Error('El código tiene seis letras o números (sin I, O, 0 ni 1)');
+          const payload={nickname:name,team,wordsPerPlayer:Number(field('g5-count','3')),turnSeconds:Number(field('g5-seconds','45'))};
+          connection={url,code:'',token:''}; busy=true;
+          const health=await request('/health',null,false);
+          if(health.version!==4 || health.pointsPerCorrect!==2) throw new Error('Usa el backend V4 del aula: este servidor aplica otras reglas.');
+          const data=await request(act==='create'?'/rooms':`/rooms/${code}/join`,payload,false);
+          connection={url,code:data.room.code,token:data.token}; ctx.set('game.connection',connection); pending=null;ctx.set('game.pending',null); draftWords='';remote=null;receive(data.room);busy=false;render();return;
+        }
+        if(act==='disconnect') { if(!confirm('Tu identidad local se borrará. La sala seguirá en el servidor; para recuperar este jugador necesitarías el token que ahora se eliminará. ¿Salir?'))return; connection={url:connection.url,code:'',token:''};ctx.set('game.connection',connection);pending=null;ctx.set('game.pending',null);remote=null;render();return; }
+        if(act==='refresh') { await refresh(); return; }
+        if(act==='export') {
+          const view=mode==='local'?localView():remote;
+          const report={titulo:'Prueba de Palabras en equipo',fecha:new Date().toISOString(),modo:mode==='local'?'Demo local, un dispositivo':'Servidor compartido',sala:view?.code,reglas:view?.config,puntos:view?.scores,jugadores:view?.players.map((p)=>({apodo:p.nickname,equipo:labels[p.team],palabras:p.wordCount})),estado:view?.status,palabrasPendientes:view?.remaining,comprobaciones:['Crear y unirse','Palabras por persona','Permisos del anfitrión','Puntos según la regla documentada','Recarga conserva identidad y partida'],notas:'Completa qué comprobaste y el resultado. Este informe no incluye tokens ni el banco de palabras.'};
+          ctx.download('Prueba_Palabras_en_equipo.json',JSON.stringify(report,null,2),'application/json');return;
+        }
+        if(mode==='local') localAction(act);
+        else await remoteAction(act,act==='submit_words'?{words:field('g5-words').split(/[\n,]/).map((w)=>w.trim()).filter(Boolean)}:{});
+      } catch(failure) { busy=false; error=failure.message; render(); }
+    }
+
+    /**
+    Cambia la persona que escribe en la demo local.
+    @param {Event} event Cambio de selector.
+    @returns {void} Recupera la lista de esa persona.
+    Generated by ChatGPT, owner Seachad - (FGV)
+    >>> changeHandler(event);
+    */
+    function changeHandler(event) {
+      if(event.target.id==='g5-player' && local) { draftPlayer=event.target.value; draftWords=local.players.find((p)=>p.id===draftPlayer)?.words.join('\n') || ''; render(); }
+    }
+
+    container.addEventListener('click',clickHandler);
+    container.addEventListener('change',changeHandler);
+    clockHandle=setInterval(updateClock,250);
+    pollHandle=setInterval(refresh,2500);
+    this.cleanup=()=>{stopped=true;clearInterval(clockHandle);clearInterval(pollHandle);container.removeEventListener('click',clickHandler);container.removeEventListener('change',changeHandler);};
+    render();
+    if(mode==='server')refresh();
+  },
+  /**
+  Retira temporizadores y listeners al abandonar el laboratorio.
+  @returns {void} Libera recursos del módulo.
+  Generated by ChatGPT, owner Seachad - (FGV)
+  >>> window.COURSE_LABS[5].unmount();
+  */
+  unmount() { if(this.cleanup) this.cleanup(); this.cleanup=null; }
+};
+
+
+/* V4 adapter. Generated by ChatGPT, owner Seachad - (FGV). */
+const v4Key='seachad.palabras.version.4.1';let v4State={};
+try{const saved=JSON.parse(localStorage.getItem(v4Key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))v4State=saved;}catch{}
+const v4Context={standalone:true,
+/** Lee el estado aislado de V4. Params key: identificador; fallback: valor por defecto. Generated by ChatGPT, owner Seachad - (FGV).
+>>> v4Context.get('game.mode','local')
+*/
+get(key,fallback){return Object.hasOwn(v4State,key)?v4State[key]:fallback;},
+/** Guarda estado de V4. Params key: identificador; value: dato serializable. Generated by ChatGPT, owner Seachad - (FGV).
+>>> v4Context.set('game.mode','local')
+*/
+set(key,value){v4State[key]=value;try{localStorage.setItem(v4Key,JSON.stringify(v4State));}catch{this.toast('Este navegador no permite guardar. Exporta una prueba antes de cerrar.');}},
+/** Escapa datos. Param value: texto visible. Generated by ChatGPT, owner Seachad - (FGV).
+>>> v4Context.escape('<dato>')
+*/
+escape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);},
+/** Muestra un aviso. Param message: texto de estado. Generated by ChatGPT, owner Seachad - (FGV).
+>>> v4Context.toast('Guardado')
+*/
+toast(message){const box=document.getElementById('adapterMessage');box.textContent=message;box.hidden=false;},
+/** Descarga una prueba sin token ni banco de palabras. Params filename: nombre; content: contenido; mime: formato. Generated by ChatGPT, owner Seachad - (FGV).
+>>> v4Context.download('prueba.json','{}','application/json')
+*/
+download(filename,content,mime='text/plain'){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=filename.replace('Prueba_Palabras_en_equipo','Palabras_v4_prueba');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+};
+window.COURSE_LABS[5].mount(document.getElementById('gameMount'),v4Context);
+</script></body></html>

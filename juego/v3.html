@@ -1,0 +1,207 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Palabras en equipo V3: Conserva la partida y cambia la regla a dos puntos."><title>V3 · Guardar y mejorar · Palabras en equipo</title><style>:root{font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#17263a;--muted:#526477;--paper:#f5f4ef;--accent:#f2a47c;--line:#cfdadd;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}a{color:#145876;text-underline-offset:.2em}button,input,textarea,select{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button,a{cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #006fbb;outline-offset:3px}[hidden]{display:none!important}.masthead{background:#122136;color:#fff;padding:1rem max(1rem,calc((100vw - 1060px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem}.masthead a{color:white;text-decoration:none}.brand{font-weight:850;font-size:.78rem;letter-spacing:.13em}.masthead .small{color:#d5e0e8}.tag{display:inline-flex;background:var(--accent);padding:.25rem .65rem;border-radius:20px;font-size:.75rem;font-weight:800;color:#17263a}main{max-width:1060px;margin:auto;padding:1.2rem 1rem 2rem}h1{font-size:clamp(2rem,4.7vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:.4rem 0 .7rem}h2{font-size:1.4rem;line-height:1.2;margin:0 0 .8rem}h3{font-size:1.06rem;margin:.5rem 0}p{margin:.5rem 0 1rem}.subtitle{font-size:1.04rem;max-width:48rem;color:#42586b}.version-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}.version-nav a{border:1px solid #bacbd3;border-radius:9px;padding:.5rem .75rem;text-decoration:none;color:#284457;font-weight:700;font-size:.84rem;background:#fff}.version-nav a[aria-current=page]{background:#18344c;color:white;border-color:#18344c}.version-help{background:#edf3f4;border:1px solid #c8d8dd;border-radius:12px;margin:1rem 0 1.3rem}.version-help>summary{cursor:pointer;font-weight:750;padding:.8rem 1rem}.version-help>div{padding:0 1rem 1rem}.version-help p{font-size:.92rem}.version-help p:last-child{margin-bottom:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin:1rem 0}.two-columns{display:grid;grid-template-columns:1fr 1.1fr;gap:1rem}.two-columns .panel{margin:0}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.panel label{display:block;font-weight:700;font-size:.9rem;margin:.8rem 0 .3rem}.panel input,.panel select,.panel textarea{display:block;width:100%;border:1px solid #b6c8d0;border-radius:9px;padding:.65rem;background:#fff;color:var(--ink);min-height:44px}.panel textarea{resize:vertical;min-height:130px}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .95rem;border:1px solid #b7c8cf;border-radius:10px;background:#fff;color:#203e51;font-weight:700;text-decoration:none;line-height:1.3;min-height:44px}button:hover,.btn:hover{border-color:#637e8d;background:#edf3f5}button.primary,.btn.primary{background:#18344c;border-color:#18344c;color:#fff}.large{padding:.8rem 1.1rem}.actions,.lab-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 .3rem}.centered{justify-content:center}.utility{justify-content:space-between;margin:1rem .1rem}.hint,.small{font-size:.84rem;color:var(--muted)}.notice{border-left:4px solid #3b7c82;padding:.8rem 1rem;margin:1rem 0;background:#e6f0ee;border-radius:8px;font-size:.91rem;overflow-wrap:anywhere}.players{list-style:none;padding:0;margin:0 0 1.1rem}.players li{display:flex;justify-content:space-between;gap:.6rem;padding:.65rem 0;border-bottom:1px solid #e1e8eb}.players small{display:block;color:var(--muted);font-size:.79rem}.count{align-self:center;background:#edf3f4;border-radius:7px;padding:.2rem .5rem;font-size:.8rem}.scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1rem 0}.scoreboard>div{background:#e8eef0;border-radius:13px;padding:.65rem 1rem}.scoreboard .coral{background:#f8e1d6}.scoreboard .blue{background:#dce7f8}.scoreboard small{display:block;font-weight:700;font-size:.76rem}.scoreboard strong{font-size:1.8rem;line-height:1.15}.play{text-align:center;padding:1.7rem 1rem}.player-turn{color:#405a6b;margin:0 0 1rem}.clock{font-weight:850;font-size:2.4rem;margin:.2rem 0 .8rem;line-height:1.1;font-variant-numeric:tabular-nums}.word-card{border:1px solid #bbced7;background:linear-gradient(140deg,#f6f9fa,#e9f2f1);border-radius:16px;padding:1.7rem .8rem;font-weight:850;font-size:clamp(1.8rem,5vw,3rem);overflow-wrap:anywhere;letter-spacing:-.03em}.hidden-word{font-weight:500;color:#677c89;font-size:1.2rem;letter-spacing:0}.result-number{font-size:3rem;font-weight:850;margin:.5rem 0}.eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}.page-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #cfdadd;padding:1rem 0;margin-top:1.5rem;font-size:.8rem;color:var(--muted)}.game-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.version-card{background:white;border:1px solid var(--line);border-radius:18px;padding:1.25rem}.version-card h2{margin:.8rem 0 .5rem}.version-card .mini-icon{width:50px;height:50px;background:var(--accent);border-radius:14px;display:grid;place-items:center}.mini-icon svg{width:28px;height:28px;stroke:#173449;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.version-card p{color:#425a6c;min-height:3rem;font-size:.94rem}.version-card .actions{margin-top:1rem}.progression{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.2rem 0}.progression span{padding:.6rem;border-radius:9px;background:#e9eff1;font-size:.8rem;font-weight:650;text-align:center}.progression b{display:block;color:#264c66}.scope{font-size:.91rem;color:#40586b}.g5-layout .lab-panel{border:1px solid var(--line);border-radius:14px;background:white;padding:1rem;margin:1rem 0}.g5-layout .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.g5-layout .lab-panel input,.g5-layout .lab-panel select,.g5-layout .lab-panel textarea{width:100%}.g5-layout .status{padding:.75rem;background:#edf2f5;border-radius:8px}.g5-modes [aria-pressed=true]{color:#17263a!important}.g5-layout .muted{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:680px){main{padding:1rem .8rem}.masthead{padding:1rem .8rem}.brand{font-size:.7rem}.masthead .small{font-size:.75rem}.two-columns,.settings-grid,.game-gallery,.g5-layout .lab-grid{grid-template-columns:1fr}.panel{padding:1rem}.version-nav{gap:.35rem}.version-nav a{flex:1;padding:.55rem .35rem;text-align:center;font-size:.78rem}.scoreboard{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.word-card{padding:1.6rem .7rem}.progression{grid-template-columns:1fr 1fr}.version-card p{min-height:0}.play .actions>button{flex:1 1 43%}.page-footer{font-size:.76rem}.utility{justify-content:flex-start}.utility button{font-size:.8rem}}
+</style></head><body style="--accent:#83C7B4"><header class="masthead"><a class="brand" href="../index.html">SEACHAD · IA EN ACCIÓN</a><a class="small" href="index.html">Ver la evolución del juego</a></header><main><span class="tag">VERSIÓN 3 · +2 POR ACIERTO</span><h1>Guardar y mejorar</h1><p class="subtitle">Conserva la partida y cambia la regla a dos puntos.</p><nav class="version-nav" aria-label="Versiones del juego"><a href="v1.html">V1 · Reto</a><a href="v2.html">V2 · Equipos</a><a href="v3.html" aria-current="page">V3 · Guardar</a><a href="v4.html">V4 · Salas</a></nav><details class="version-help"><summary>Qué añade esta versión</summary><div><p>La partida se guarda en este navegador. Puedes recargar y continuar. Cada acierto suma ahora dos puntos.</p><p><strong>Conceptos:</strong> Persistencia, loop de mejora y pruebas con esperado y observado.</p><p><strong>Prueba:</strong> Comprueba 2 puntos con un acierto, 4 con dos y 4 al pasar. Recarga y compara.</p></div></details><p class="scope">El guardado pertenece a este navegador y a V3. No sincroniza otros dispositivos; borrar sus datos elimina la partida.</p><div id="adapterMessage" role="status" class="notice" hidden></div><div id="gameMount"></div><footer class="page-footer"><a href="v2.html">← V2</a><a href="v3.html" download="Palabras_v3.html">Descargar esta versión</a><a href="v4.html">V4 →</a></footer><p class="hint">Usa apodos ficticios. Las partidas no llaman a una IA ni consumen tokens.</p></main><script id="game-config" type="application/json">{"version": 3, "points": 2, "title": "Guardar y mejorar"}</script><script>/* Palabras en equipo, versiones 1–3. Generated by ChatGPT, owner Seachad - (FGV). */
+(() => {
+  'use strict';
+  const config=JSON.parse(document.getElementById('game-config').textContent);
+  const root=document.getElementById('gameMount');
+  const storageKey='seachad.palabras.version.'+config.version+'.1';
+  const teams=['Coral','Azul'];
+  let state=null, selectedPlayer='', draftWords='', message='', recovered=false, storageOK=true;
+
+  /** Escapa un dato visible. Param value: texto que se insertará en HTML.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> escapeHtml('<Luna>')
+  */
+  function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);}
+
+  /** Genera un ID local; no es una credencial. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> uid()
+  */
+  function uid(){return 'p'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('');}
+
+  /** Lee un formulario. Params id: identificador; fallback: valor si no existe.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> field('nickname','Luna')
+  */
+  function field(id,fallback=''){return document.getElementById(id)?.value??fallback;}
+
+  /** Normaliza y valida un apodo. Param raw: texto introducido.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> nickname('Luna')
+  */
+  function nickname(raw){const name=String(raw).trim().replace(/\s+/g,' ');if(name.length<2||name.length>18||/[<>\u0000-\u001f]/u.test(name))throw new Error('Usa un apodo de 2 a 18 caracteres, sin etiquetas.');return name;}
+
+  /** Valida una lista de palabras. Params raw: texto separado por líneas; count: cantidad exacta o null.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> words('Koala\nVolcán\nRobot',3)
+  */
+  function words(raw,count=null){const list=String(raw).split(/[\n,]/).map(w=>w.trim()).filter(Boolean);if((count!==null&&list.length!==count)||list.length<3||list.length>30||list.some(w=>w.length>40||/[<>\u0000-\u001f]/u.test(w)))throw new Error(count?'Escribe exactamente '+count+' palabras, de hasta 40 caracteres.':'Escribe entre 3 y 30 palabras, una por línea, de hasta 40 caracteres.');if(new Set(list.map(w=>w.toLocaleLowerCase('es'))).size!==list.length)throw new Error('Evita duplicados dentro de la misma lista.');return list;}
+
+  /** Mezcla cartas, sin producir identificadores ni permisos. Param list: palabras originales.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> shuffle(['Koala','Robot','Volcán'])
+  */
+  function shuffle(list){const result=[...list];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+
+  /** Conserva una partida solo en V3. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> save()
+  */
+  function save(){if(config.version!==3)return;try{if(state)localStorage.setItem(storageKey,JSON.stringify(state));else localStorage.removeItem(storageKey);}catch{storageOK=false;}}
+
+  /** Comprueba el estado persistido antes de utilizarlo. Param value: JSON de este navegador.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> validSavedState(saved)
+  */
+  function validSavedState(value){
+    if(!value||value.schema!==1||value.version!==3||!['lobby','ready','playing','paused','results'].includes(value.phase))return false;
+    if(!Array.isArray(value.players)||value.players.length<1||value.players.length>12||!Array.isArray(value.deck)||value.deck.length>96||!Array.isArray(value.order))return false;
+    if(!Number.isInteger(value.wordsPerPlayer)||![3,5].includes(value.wordsPerPlayer)||![30,45,60].includes(value.seconds))return false;
+    if(!Array.isArray(value.scores)||value.scores.length!==2||value.scores.some(n=>!Number.isInteger(n)||n<0||n>100000))return false;
+    const textOK=s=>typeof s==='string'&&s.length>0&&s.length<=40&&!/[<>\u0000-\u001f]/u.test(s);
+    if(!value.players.every(p=>p&&typeof p.id==='string'&&/^[a-z0-9]{2,40}$/i.test(p.id)&&typeof p.name==='string'&&p.name.length>=2&&p.name.length<=18&&textOK(p.name)&&[0,1].includes(p.team)&&Array.isArray(p.words)&&p.words.length<=8&&p.words.every(textOK)))return false;
+    if(new Set(value.players.map(p=>p.id)).size!==value.players.length||!value.deck.every(textOK)||!value.order.every(id=>value.players.some(p=>p.id===id)))return false;
+    if(!Number.isInteger(value.turn)||value.turn<0||value.turn>=Math.max(1,value.order.length))return false;
+    if(value.phase!=='lobby'&&value.order.length===0)return false;
+    if(value.phase==='playing'&&(!Number.isFinite(value.deadline)||value.deadline<0))return false;
+    if(value.phase==='paused'&&(!Number.isFinite(value.remainingMs)||value.remainingMs<0||value.remainingMs>value.seconds*1000))return false;
+    return typeof value.reveal==='boolean';
+  }
+
+  if(config.version===3){try{const raw=localStorage.getItem(storageKey);if(raw){const parsed=JSON.parse(raw);if(validSavedState(parsed)){state=parsed;recovered=true;}else{message='La partida guardada no es compatible. Puedes crear una nueva.';}}}catch{storageOK=false;message='No se pudo leer el guardado. Puedes jugar y exportar una prueba.';}}
+
+  /** Crea una partida con datos de formulario o de ejemplo. Param sample: usar un ejemplo identificado.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> createGame(false)
+  */
+  function createGame(sample){
+    const name=sample?'Luna':nickname(field('nickname','Luna'));
+    const seconds=config.version===1?0:Number(field('turnSeconds','45'));
+    const count=config.version===1?0:Number(field('wordsPerPlayer','3'));
+    if(config.version>1&&(![30,45,60].includes(seconds)||![3,5].includes(count)))throw new Error('Revisa la duración y la cantidad de palabras.');
+    const player={id:uid(),name,team:0,words:[]};
+    state={schema:1,version:config.version,phase:'lobby',players:[player],wordsPerPlayer:count,seconds,scores:[0,0],deck:[],order:[],turn:0,deadline:null,remainingMs:null,reveal:false};
+    if(config.version===1){player.words=sample?['Koala','Volcán','Robot','Helado','Castillo','Tostadora']:words(field('initialWords'));state.deck=shuffle(player.words);state.order=[player.id];state.phase='ready';}
+    else if(sample){player.words=['Koala','Volcán','Robot','Helado','Castillo','Nube','Bicicleta','Pirata'].slice(0,count);state.players.push({id:uid(),name:'Rayo',team:1,words:['Tostadora','Satélite','Tiburón','Palomitas','Sombrero','Dragón','Brújula','Patinete'].slice(0,count)});}
+    selectedPlayer=player.id;draftWords=player.words.join('\n');recovered=false;message=sample?'Ejemplo cargado. Puedes jugar o cambiar las palabras.':'';save();render();
+  }
+
+  /** Crea el orden alterno de participantes y prepara el primer turno. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> startGame()
+  */
+  function startGame(){
+    if(state.phase!=='lobby')return;
+    if(state.players.length<2||!state.players.some(p=>p.team===0)||!state.players.some(p=>p.team===1))throw new Error('Añade al menos una persona a cada equipo.');
+    if(state.players.some(p=>p.words.length!==state.wordsPerPlayer))throw new Error('Faltan palabras de algún participante.');
+    const coral=state.players.filter(p=>p.team===0),blue=state.players.filter(p=>p.team===1);state.order=[];
+    for(let i=0;i<Math.max(coral.length,blue.length);i++){if(coral[i])state.order.push(coral[i].id);if(blue[i])state.order.push(blue[i].id);}
+    state.deck=shuffle(state.players.flatMap(p=>p.words));state.turn=0;state.phase='ready';state.scores=[0,0];state.reveal=false;save();render();
+  }
+
+  /** Pasa el dispositivo sin mostrar la siguiente palabra. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> nextTurn()
+  */
+  function nextTurn(){state.phase='ready';state.turn=(state.turn+1)%state.order.length;state.deadline=null;state.remainingMs=null;state.reveal=false;save();render();}
+
+  /** Actualiza el reloj con tiempo real y cierra turnos vencidos. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> tick()
+  */
+  function tick(){if(!state||state.phase!=='playing'||config.version===1)return;const remaining=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));const clock=document.getElementById('clock');if(clock)clock.textContent=remaining+' s';if(remaining===0){message='Tiempo. Pasa el dispositivo al siguiente participante.';nextTurn();}}
+
+  /** Dibuja la configuración mínima de la versión. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> setupHtml()
+  */
+  function setupHtml(){return '<section class="panel"><h2>Prepara una partida</h2><label for="nickname">Primer apodo</label><input id="nickname" maxlength="18" value="Luna" autocomplete="off">'+(config.version===1?'<label for="initialWords">Tus palabras · una por línea</label><textarea id="initialWords" rows="6" placeholder="Koala\nVolcán\nRobot"></textarea><p class="hint">Entre 3 y 30. Quien da pistas describe sin decir la palabra.</p>':'<div class="settings-grid"><div><label for="wordsPerPlayer">Palabras por persona</label><select id="wordsPerPlayer"><option value="3">3 palabras</option><option value="5">5 palabras</option></select></div><div><label for="turnSeconds">Tiempo por turno</label><select id="turnSeconds"><option value="30">30 segundos</option><option value="45" selected>45 segundos</option><option value="60">60 segundos</option></select></div></div><p class="hint">Añadirás al resto y sus palabras en la sala de espera local.</p>')+'<div class="actions"><button class="primary" data-action="create">Crear partida</button><button data-action="sample">Probar con un ejemplo</button></div></section>';}
+
+  /** Dibuja el vestíbulo local con aportación de palabras por participante. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> lobbyHtml()
+  */
+  function lobbyHtml(){
+    if(!state.players.some(p=>p.id===selectedPlayer)){selectedPlayer=state.players[0].id;draftWords=state.players[0].words.join('\n');}
+    return '<div class="two-columns"><section class="panel"><h2>Quién juega</h2><ul class="players">'+state.players.map(p=>'<li><span><strong>'+escapeHtml(p.name)+'</strong><small>'+teams[p.team]+'</small></span><span class="count">'+p.words.length+'/'+state.wordsPerPlayer+'</span></li>').join('')+'</ul><label for="newName">Siguiente apodo</label><input id="newName" maxlength="18" placeholder="Rayo"><label for="newTeam">Su equipo</label><select id="newTeam"><option value="1">Azul</option><option value="0">Coral</option></select><button data-action="add">Añadir participante</button><p class="hint">Hasta 12, en este dispositivo compartido.</p></section><section class="panel"><h2>Aportad palabras</h2><label for="wordPlayer">Ahora escribe</label><select id="wordPlayer">'+state.players.map(p=>'<option value="'+p.id+'" '+(p.id===selectedPlayer?'selected':'')+'>'+escapeHtml(p.name)+'</option>').join('')+'</select><label for="playerWords">'+state.wordsPerPlayer+' palabras, una por línea</label><textarea id="playerWords" rows="6">'+escapeHtml(draftWords)+'</textarea><div class="actions"><button data-action="words">Guardar palabras</button><button class="primary" data-action="start">Empezar partida</button></div><p class="hint">El inicio comprueba equipos y palabras completas.</p></section></div>';
+  }
+
+  /** Dibuja la palabra, el turno y los resultados con texto escapado. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> playHtml()
+  */
+  function playHtml(){
+    if(state.phase==='results'){const title=config.version===1?'¡Reto completado!':state.scores[0]===state.scores[1]?'¡Empate!':'Gana '+teams[state.scores[0]>state.scores[1]?0:1];return '<section class="panel play result"><span class="eyebrow">Resultado</span><h2>'+title+'</h2><p class="result-number">'+(config.version===1?state.scores[0]+' puntos':state.scores[0]+' · '+state.scores[1])+'</p><p>'+state.deck.length+' palabras pendientes.</p><div class="actions centered"><button data-action="export">Guardar prueba</button><button class="primary" data-action="new">Otra partida</button></div></section>';}
+    const player=state.players.find(p=>p.id===state.order[state.turn]);
+    const who='<p class="player-turn"><strong>'+escapeHtml(player.name)+'</strong>'+(config.version>1?' · equipo '+teams[player.team]:'')+'</p>';
+    if(state.phase==='ready')return '<section class="panel play">'+who+'<h2>Prepara tus pistas</h2><p>Pasa el dispositivo a quien explica. El resto intenta adivinar.</p><button class="primary large" data-action="begin">'+(config.version===1?'Mostrar la primera palabra':'Comenzar turno')+'</button><p class="hint">La palabra aparece al comenzar.</p></section>';
+    if(state.phase==='paused')return '<section class="panel play">'+who+'<span class="eyebrow">En pausa</span><p class="clock">'+Math.ceil(state.remainingMs/1000)+' s</p><p>Palabra oculta. La pausa se conserva al recargar.</p><button class="primary" data-action="resume">Reanudar turno</button></section>';
+    return '<section class="panel play">'+who+(config.version>1?'<p class="clock" id="clock">'+Math.max(0,Math.ceil((state.deadline-Date.now())/1000))+' s</p>':'')+'<div class="word-card" id="currentWord">'+(state.reveal?escapeHtml(state.deck[0]):'<span class="hidden-word">Palabra oculta</span>')+'</div><p class="hint">Describe sin decirla. Acierto: +'+config.points+'. Pasar: 0.</p><div class="actions centered"><button class="primary large" data-action="correct" '+(!state.reveal?'disabled':'')+'>✓ Acertada · +'+config.points+'</button><button data-action="pass">Pasar</button><button data-action="reveal">'+(state.reveal?'Ocultar':'Mostrar')+'</button>'+(config.version===3?'<button data-action="pause">Pausar</button>':'')+(config.version>1?'<button data-action="end">Terminar turno</button>':'')+'</div></section>';
+  }
+
+  /** Redibuja la partida sin cargar servicios externos. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> render()
+  */
+  function render(){
+    const scores=state&&state.phase!=='lobby'?'<div class="scoreboard" aria-label="Puntuación"><div class="coral"><small>'+(config.version===1?'Puntos':'Coral')+'</small><strong id="score0">'+state.scores[0]+'</strong></div>'+(config.version>1?'<div class="blue"><small>Azul</small><strong id="score1">'+state.scores[1]+'</strong></div>':'')+'<div><small>Pendientes</small><strong id="remaining">'+state.deck.length+'</strong></div></div>':'';
+    root.innerHTML='<div id="gameMessage" class="notice" role="status" '+(!message&&!recovered&&storageOK?'hidden':'')+'>'+escapeHtml(message||(recovered?'Partida recuperada en este navegador.':'No se puede guardar en este navegador. Exporta una prueba.'))+'</div>'+(!state?setupHtml():scores+(state.phase==='lobby'?lobbyHtml():playHtml())+(state.phase!=='results'?'<div class="actions utility"><button data-action="export">Guardar prueba</button><button data-action="new">Nueva partida</button></div>':''));
+    tick();
+  }
+
+  /** Descarga un informe sin palabras ocultas ni identificadores. Sin parámetros.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> exportProof()
+  */
+  function exportProof(){const report={version:'v'+config.version,fechaUTC:new Date().toISOString(),modalidad:'Un dispositivo compartido',puntosPorAcierto:config.points,puntuacion:state.scores,estado:state.phase,palabrasPendientes:state.deck.length,participantes:state.players.map(p=>({apodo:p.name,equipo:teams[p.team]})),persistencia:config.version===3?'localStorage, en este navegador':'Solo memoria; recargar reinicia',pruebasPorAnotar:['Acierto suma '+config.points,'Pasar mantiene puntos','Condición de inicio','Recarga según esta versión'],nota:'Este informe describe el estado; completa qué pruebas realizaste. No acredita pruebas de red.'};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Palabras_v'+config.version+'_prueba.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);message='Prueba descargada. Añade tus resultados observados.';render();}
+
+  /** Aplica una acción del jugador y mantiene las reglas de la versión.
+  Param event: clic en un botón con data-action.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> onClick(event)
+  */
+  function onClick(event){
+    const button=event.target.closest('button[data-action]');if(!button||button.disabled)return;
+    const action=button.dataset.action;message='';recovered=false;
+    try{
+      if(action==='create'||action==='sample'){createGame(action==='sample');return;}
+      if(!state)return;
+      if(action==='new'){if(!confirm('¿Crear otra partida en esta versión? Se sustituirá la actual.'))return;state=null;selectedPlayer='';draftWords='';save();render();return;}
+      if(action==='export'){exportProof();return;}
+      if(action==='add'&&state.phase==='lobby'){
+        const name=nickname(field('newName')),team=Number(field('newTeam'));if(state.players.length>=12)throw new Error('Máximo 12 participantes.');if(state.players.some(p=>p.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es')))throw new Error('Ese apodo ya está en la partida.');if(![0,1].includes(team))throw new Error('Elige equipo.');state.players.push({id:uid(),name,team,words:[]});
+      }else if(action==='words'&&state.phase==='lobby'){const player=state.players.find(p=>p.id===field('wordPlayer'));if(!player)throw new Error('Selecciona una persona.');player.words=words(field('playerWords'),state.wordsPerPlayer);selectedPlayer=player.id;draftWords=player.words.join('\n');message='Palabras guardadas para '+player.name+'.';
+      }else if(action==='start'){startGame();return;
+      }else if(action==='begin'&&state.phase==='ready'){state.phase='playing';state.reveal=true;if(config.version>1)state.deadline=Date.now()+state.seconds*1000;
+      }else if(action==='resume'&&state.phase==='paused'){state.phase='playing';state.deadline=Date.now()+state.remainingMs;state.remainingMs=null;state.reveal=true;
+      }else if(state.phase==='playing'){
+        if(config.version>1&&Date.now()>=state.deadline){message='El tiempo ya terminó.';nextTurn();return;}
+        if(action==='correct'&&state.reveal){const player=state.players.find(p=>p.id===state.order[state.turn]);state.scores[player.team]+=config.points;state.deck.shift();if(!state.deck.length){state.phase='results';state.deadline=null;state.reveal=false;}}
+        else if(action==='pass'){if(state.deck.length>1)state.deck.push(state.deck.shift());}
+        else if(action==='reveal')state.reveal=!state.reveal;
+        else if(action==='end'&&config.version>1){nextTurn();return;}
+        else if(action==='pause'&&config.version===3){state.remainingMs=Math.max(0,state.deadline-Date.now());state.phase='paused';state.deadline=null;state.reveal=false;}
+      }
+      save();render();
+    }catch(error){message=error.message;const target=document.getElementById('gameMessage');if(target){target.hidden=false;target.textContent=message;}else render();}
+  }
+
+  /** Cambia la persona que aporta palabras sin descartar el estado guardado.
+  Param event: cambio de selector.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> onChange(event)
+  */
+  function onChange(event){if(event.target.id==='wordPlayer'&&state){selectedPlayer=event.target.value;draftWords=state.players.find(p=>p.id===selectedPlayer)?.words.join('\n')||'';render();}}
+
+  /** Conserva el borrador mientras se añade otra persona.
+  Param event: entrada en el cuadro de palabras.
+  Generated by ChatGPT, owner Seachad - (FGV).
+>>> onInput(event)
+  */
+  function onInput(event){if(event.target.id==='playerWords')draftWords=event.target.value;}
+
+  root.addEventListener('click',onClick);root.addEventListener('change',onChange);root.addEventListener('input',onInput);
+  setInterval(tick,200);window.addEventListener('beforeunload',save);render();
+})();
+</script></body></html>

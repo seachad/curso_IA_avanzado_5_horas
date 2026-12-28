@@ -53,3 +53,11 @@ Los PPTX son editables en una aplicación compatible. Para tus proyectos trabaja
 Los datos de práctica son ficticios. Las fuentes oficiales aparecen en las fichas y notas; las condiciones de los servicios se revisaron el 26 de diciembre de 2026.
 
 Material y código preparados con ChatGPT. Owner Seachad - (FGV).
+
+## Actualización visual · 28 de diciembre de 2026
+
+El índice enlaza el explorador y el juego. Los 18 conceptos utilizan iconos estables, además del nombre: un chip para el modelo, bocadillo para prompt, marco para contexto, piezas para tokens, herramienta para tool y nodos para grafo. Cada ficha mantiene una definición corta y amplía con ejemplo y lecturas seleccionadas. Las PPT incorporan los mismos iconos y enlaces clicables; las explicaciones largas siguen en las notas.
+
+El [explorador local](exploradores/index.html) presenta un ejemplo real y fijo de tokenización, un simulador de historial/contexto/resumen y el recorrido simplificado de una LLM. Para tokenizar una frase propia se enlaza Tiktokenizer. Los recursos externos son opcionales: Transformer Explainer puede descargar unos 600 MB; la visualización 3D de Brendan Bycroft requiere WebGL2.
+
+En [juego/index.html](juego/index.html) se conservan cuatro versiones descargables. V1 y V2 suman un punto; V3 y V4 suman dos. V3 guarda en el navegador. V4 ofrece demo local y cliente para un backend V4, incluido pero no desplegado. El backend original de la práctica permanece separado. La duración del curso sigue siendo 300 minutos y esta revisión conserva el progreso existente.

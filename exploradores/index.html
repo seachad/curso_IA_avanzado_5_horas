@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tres exploradores visuales para entender tokens, contexto y el recorrido de una LLM. Curso IA en acción de SEACHAD.">
+  <meta name="theme-color" content="#14263a">
+  <title>IA por dentro · Exploradores SEACHAD</title>
+  <style>:root{color-scheme:light;--ink:#172b3f;--muted:#536879;--paper:#f4f4ef;--navy:#14263a;--lime:#c0e35b;--green:#256551;--line:#d5dfe2;--sky:#e9f1f5;--purple:#68539e;--white:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}h1,h2,h3,p{margin:0}button,input,a,summary{touch-action:manipulation}button,input{font:inherit}button{cursor:pointer}a{color:#1b5973;text-underline-offset:.2em}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #0074b4;outline-offset:4px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.icon{width:24px;height:24px;flex-shrink:0;vertical-align:middle}.skip{position:absolute;top:-100px;left:1rem;background:#fff;padding:.8rem;z-index:10}.skip:focus{top:10px}.topbar{background:var(--navy);color:#fff}.topbar-inner{max-width:1120px;padding:20px 28px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between}.brand{color:#fff;font-size:15px;letter-spacing:.13em;font-weight:850;text-decoration:none}.brand span{font-size:10px;display:inline-block;margin-left:12px;color:#c5d4dd;letter-spacing:.12em}.back{color:#edf4f7;font-size:13px;font-weight:650}main{max-width:1120px;padding:34px 28px 48px;margin:auto}.hero{padding:0 0 26px}.eyebrow,.micro-label,.kicker{font-size:11px;letter-spacing:.12em;font-weight:800}.eyebrow{color:#4a665a;margin-bottom:7px}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.05em}.hero p{color:var(--muted);font-size:16px;margin-top:12px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:6px;border:1px solid var(--line);border-radius:16px;background:#e8edef;margin-bottom:28px}.tabs button{border:0;background:transparent;border-radius:11px;display:flex;gap:11px;align-items:center;justify-content:center;min-height:60px;color:var(--muted);font-weight:750}.tabs button[aria-selected=true]{color:white;background:var(--navy);box-shadow:0 3px 8px #11273716}.tabs small{font-size:10px;opacity:.65;margin-left:10px}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 20px}.kicker{color:#536f64;font-size:10px;display:block;margin-bottom:8px}.panel-heading h2{font-size:clamp(25px,3.8vw,35px);line-height:1.12;letter-spacing:-.035em;margin-bottom:9px}.panel-heading p{font-size:15px;color:var(--muted)}.large-icon{background:var(--lime);padding:17px;border-radius:20px;transform:rotate(-5deg);flex-shrink:0}.large-icon>.icon{width:37px;height:37px;transform:rotate(5deg)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 4px 20px #14263a04}.stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.micro-label{color:var(--muted);font-size:10px}.model-label{font-size:11px;color:#4b6170;background:#edf2f4;padding:4px 10px;border-radius:20px}.sample-phrase{font-size:clamp(21px,3vw,30px);font-weight:750;letter-spacing:-.02em;margin:19px 0 16px}.tokens-controls{display:flex;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--muted);margin:0 0 14px}.tokens-controls label,.template-switch{display:flex;align-items:center;gap:7px;min-height:30px;cursor:pointer}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}.mono{font-family:ui-monospace,"Cascadia Code",monospace}.token-pieces{display:flex;flex-wrap:wrap;gap:8px}.token-piece{padding:10px 12px;border:2px solid transparent;border-radius:9px;min-width:55px;min-height:52px;color:#223447;font-family:ui-monospace,"Cascadia Code",monospace;font-size:19px;transition:transform .15s,box-shadow .15s}.token-piece[aria-pressed=true]{border-color:#14263a;box-shadow:0 3px 0 #14263a;transform:translateY(-2px)}.token-piece small{display:block;font:10px/1.5 ui-monospace,monospace;color:#4c5d68;margin-top:4px}.token-piece .token-index{font:9px ui-sans-serif,system-ui;color:#5d6b73;display:block;margin-bottom:5px;text-align:left}.token-color-0{background:#dcecd0}.token-color-1{background:#eadff5}.token-color-2{background:#d6eaf5}.token-color-3{background:#f9e3ce}.token-color-4{background:#f7dce5}.token-color-5{background:#d6eee7}.token-color-6{background:#e5e4f8}.token-color-7{background:#f5edbd}.inspect{margin:19px 0 0;min-height:32px;font-size:13px;color:#405a6b}.inspect strong{color:var(--ink)}.count-row{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:15px;justify-content:space-between;align-items:center;font-size:13px}.big-count{font-size:35px;font-weight:850;line-height:1;letter-spacing:-.04em;margin-right:6px}.template-switch{color:#465f70;font-size:12px}.token-meter{display:flex;gap:3px;margin-top:15px;background:#eaf0f2;border-radius:8px;overflow:hidden;font-size:11px;font-weight:750;height:35px}.token-meter>div{display:flex;align-items:center;justify-content:center;min-width:0}#text-meter{background:var(--lime);color:#24412c;flex:8}#template-meter{background:#cddced;color:#294a63;flex:16}.caption{font-size:12px;color:var(--muted);margin-top:10px}.challenge{display:flex;gap:12px;align-items:center;background:#eaf0dc;border-radius:13px;padding:15px 19px;margin:18px 0}.challenge-icon{color:#476532;flex-shrink:0}.challenge strong{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#3f5d2f}.challenge p{font-size:14px}.answer{margin-left:auto;max-width:330px;font-size:12px}.answer summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;min-height:36px;display:flex;align-items:center}.answer p{font-size:12px;margin:8px 0 2px}.more{border-bottom:1px solid #cbd6da;margin-top:8px}.more summary{padding:17px 26px 17px 0;font-weight:700;font-size:13px;cursor:pointer;position:relative;list-style:none;color:#294e64}.more summary::-webkit-details-marker{display:none}.more summary:after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;font-weight:400}.more[open] summary:after{content:"−"}.more-body{font-size:14px;color:#40586b;padding:0 0 19px;max-width:830px}.more-body p+p{margin-top:12px}.more-body a{display:inline-block;margin-top:14px}.resource-links{display:grid;gap:3px}.button{border:1px solid #b6c8cf;background:#fff;color:var(--ink);padding:12px 16px;border-radius:10px;font-weight:720;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-size:13px;text-decoration:none;line-height:1.3}.button:hover{background:#eef4f7}.button.primary{color:#fff;background:var(--navy);border-color:var(--navy)}.button.primary:hover{background:#264762}.external{margin-top:20px}.link-note,.simulation-note{font-size:11px;color:#5b6d79;margin-top:9px}.context-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:22px;align-items:center;padding:20px 24px;margin-bottom:18px}.slider-field{min-width:0}.slider-field label{font-size:12px;font-weight:750;display:flex;justify-content:space-between;gap:8px}.slider-field output{color:#476f52;font-weight:800;white-space:nowrap}.slider-field input{width:100%;margin:12px 0 6px;accent-color:var(--green);height:22px;cursor:pointer}.slider-field p{font-size:10px;color:var(--muted)}.context-controls .button{font-size:12px;align-self:center;white-space:nowrap}.context-controls .button .icon{width:19px;height:19px}.context-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.context-box{border:1px solid var(--line);border-radius:18px;background:#fff;padding:19px;min-width:0}.window-box{border:2px solid #a2bbcc;background:#f3f8fa}.box-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px;font-size:13px}.box-heading>span{display:flex;align-items:center;gap:8px;font-weight:800}.box-heading .icon{width:20px;height:20px}.box-heading>strong{font-size:11px;background:#e4edf1;padding:3px 8px;border-radius:15px;white-space:nowrap}.history-list{display:grid;gap:7px;max-height:357px;overflow:auto;padding-right:3px}.history-item,.window-item{border-radius:10px;background:#f0f3f4;padding:10px 12px;border:1px solid transparent;font-size:12px}.history-item{display:flex;gap:9px;align-items:flex-start}.message-no{width:23px;flex-shrink:0;color:#7a8b97;font-weight:750;font-size:10px;line-height:20px}.history-item p{margin:0}.history-item .status-label{font-size:9px;display:block;color:#6b7c88;margin-top:2px}.history-item.in-context{background:#e4efdb;border-color:#bad293}.history-item.in-context .status-label{color:#3f632c}.history-item.summarized{background:#ede8f7;border-color:#d6c5ed}.history-item.summarized .status-label{color:#6b4c90}.history-item.out-context{background:#f2f3f4;color:#667682}.context-window{display:grid;gap:9px}.window-item{background:#e1edd6;border:1px solid #b8cf9b;font-size:13px}.window-item .mini-kicker{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;color:#52703b;margin-bottom:4px}.window-item.summary-card{background:#eae3f5;border-color:#bca5d9}.summary-card .mini-kicker{color:#694f8d}.summary-card .icon{width:18px;height:18px;margin-right:4px}.empty-slot{border:1px dashed #c2d0d6;background:transparent;border-radius:10px;min-height:47px;display:flex;align-items:center;justify-content:center;color:#8b9ba5;font-size:10px}.outcome{border-left:4px solid #be9044;background:#fcf1d9;padding:14px 17px;font-size:14px;border-radius:0 11px 11px 0;margin-top:18px}.outcome.good{background:#e5efdc;border-color:#69994b}.outcome strong{display:block;font-size:12px;margin-bottom:3px}.llm-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 18px}.llm-steps button{display:flex;gap:10px;align-items:center;text-align:left;min-height:64px;padding:12px;border:1px solid #c9d6dd;background:#fff;border-radius:12px;color:#546a7a;font-size:12px;font-weight:750}.llm-steps button .icon{width:23px;height:23px}.step-number{font-size:10px;display:inline-flex;align-items:center;justify-content:center;background:#edf1f3;border-radius:50%;width:21px;height:21px;flex-shrink:0}.llm-steps button[aria-current=step]{background:var(--navy);border-color:var(--navy);color:#fff}.llm-steps button[aria-current=step] .step-number{background:var(--lime);color:#243b29}.llm-steps button.passed:not([aria-current]){background:#e8f0df;border-color:#c7d6b5;color:#466044}.llm-display h3{font-size:21px;letter-spacing:-.025em;margin:15px 0 12px}.llm-visual{min-height:230px;display:flex;align-items:center;justify-content:center;background:#f1f5f7;border:1px solid #e1e9ed;border-radius:13px;padding:22px;overflow:hidden}.stage-explanation{font-size:14px;max-width:800px;margin-top:15px;color:#455e6f;min-height:44px}.llm-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:17px 0}.position{font-size:12px;color:#607583;white-space:nowrap}.input-bubble{background:#fff;border:1px solid #ccdce5;box-shadow:0 7px 0 #dce5eb;border-radius:16px;padding:24px;max-width:500px;text-align:left}.input-bubble span{color:#6a8292;font-size:10px;letter-spacing:.09em;font-weight:800;display:block;margin-bottom:8px}.input-bubble p{font-size:25px;font-weight:750;letter-spacing:-.02em}.mini-token-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.mini-token-row span{padding:11px;border-radius:8px;font:18px ui-monospace,monospace;white-space:pre}.vector-grid{width:100%;max-width:600px;display:grid;gap:13px}.vector-row{display:grid;grid-template-columns:80px minmax(0,1fr) 80px;gap:10px;align-items:center}.vector-label{font:15px ui-monospace,monospace;font-weight:750}.vector-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.vector-cells span{display:flex;min-height:45px;align-items:center;justify-content:center;border-radius:6px;font:12px ui-monospace,monospace}.vector-pos{font-size:11px;color:#607582}.invented{font-size:10px;color:#725d3e;text-align:center;margin-top:12px}.attention-visual{width:100%;max-width:540px}.attention-visual svg{display:block;width:100%;height:auto}.prob-list{width:100%;max-width:580px;display:grid;gap:10px}.prob-option{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #c3d3de;border-radius:9px;background:#fff;padding:12px 16px;min-height:46px;color:#344f62;font-size:14px}.prob-option:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--prob);background:#d5e8f3;z-index:-1}.prob-option[aria-pressed=true]{border:2px solid #305e76;padding:11px 15px;font-weight:800}.prob-option[aria-pressed=true]:before{background:#c3dfab}.prob-option span:last-child{font-size:12px}.output-visual{width:100%;max-width:650px;text-align:center}.output-row{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:17px}.output-box{background:#fff;border:1px solid #c3d5df;border-radius:11px;padding:17px;min-width:110px}.output-box small{font-size:10px;color:#5a7383;display:block;margin-bottom:6px}.output-box strong{font-size:24px}.output-box.selected{background:#dfedcc;border-color:#9cbe77}.flow-arrow{font-size:22px;color:#78919f}.repeat-flow{display:flex;align-items:center;justify-content:center;gap:10px;background:#e1eaf0;border-radius:9px;padding:11px;font-size:12px}.repeat-flow .icon{width:22px;height:22px}.resource-gap{margin-top:20px!important}.more-body .button{font-size:12px}.explore-more{margin-top:5px}footer{max-width:1064px;margin:0 auto 0;padding:20px 0 27px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;color:#607584}
+@media(max-width:800px){.context-controls{grid-template-columns:1fr 1fr}.context-controls>.button{grid-column:1/-1;justify-self:start}.llm-steps button{gap:7px;font-size:11px}.llm-steps .step-number{display:none}.large-icon{padding:14px}.large-icon>.icon{width:30px;height:30px}.count-row{align-items:flex-start}.history-list{max-height:380px}.challenge{flex-wrap:wrap}.answer{margin-left:36px;max-width:none}.answer summary{min-height:26px}footer{margin:0 28px}}
+@media(max-width:540px){.topbar-inner{padding:15px 18px}.brand{font-size:12px}.brand span{display:none}.back{font-size:11px}main{padding:24px 18px 33px}.hero{padding-bottom:22px}.hero p{font-size:13px;max-width:290px}.tabs{gap:4px;padding:4px;margin-bottom:24px;border-radius:13px}.tabs button{min-height:53px;font-size:12px;gap:7px}.tabs button .icon{width:19px;height:19px}.tabs small{display:none}.panel-heading{gap:9px;align-items:flex-start}.panel-heading h2{font-size:27px}.panel-heading p{font-size:13px}.kicker{font-size:8px;letter-spacing:.1em;max-width:245px}.large-icon{display:none}.card{padding:18px;border-radius:16px}.stage-top{align-items:flex-start;gap:8px}.micro-label{font-size:8px}.model-label{font-size:9px;padding:3px 7px}.sample-phrase{font-size:21px;margin:18px 0 12px}.tokens-controls{font-size:11px;gap:10px;justify-content:space-between}.token-pieces{gap:7px}.token-piece{padding:8px 10px;min-width:50px;font-size:17px;min-height:49px}.token-piece .token-index{font-size:8px}.inspect{font-size:12px;margin-top:17px}.count-row{display:block;margin-top:10px;padding-top:14px}.big-count{font-size:31px}.template-switch{margin-top:14px;font-size:11px}.token-meter{font-size:10px;height:32px}.caption{font-size:11px}.challenge{padding:13px;gap:10px;align-items:flex-start}.challenge>div{flex:1}.challenge strong{font-size:9px}.challenge p{font-size:12px}.challenge-icon .icon{width:21px;height:21px}.answer{margin-left:31px;font-size:11px}.more summary{font-size:12px}.more-body{font-size:13px}.button{font-size:12px;padding:11px 12px;min-height:45px}.external{width:100%;font-size:11px;justify-content:space-between}.link-note,.simulation-note{font-size:10px}.context-controls{padding:17px;gap:18px;grid-template-columns:1fr}.context-controls>.button{grid-column:auto;justify-self:stretch}.slider-field label{font-size:12px}.slider-field p{font-size:10px}.slider-field input{margin:8px 0 3px}.context-grid{grid-template-columns:1fr;gap:13px}.context-box{padding:15px}.history-list{max-height:255px}.box-heading{font-size:12px}.history-item{font-size:11px;padding:8px 10px}.window-item{font-size:12px}.window-box{position:relative}.window-box:before{content:"↓";display:block;font-size:20px;color:#648193;text-align:center;background:var(--paper);width:32px;position:absolute;top:-24px;left:calc(50% - 16px)}.outcome{font-size:12px;padding:12px 14px}.llm-steps{gap:6px}.llm-steps button{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 5px;font-size:10px;min-height:81px;line-height:1.25}.llm-steps button .icon{width:21px;height:21px}.llm-display h3{font-size:19px}.llm-visual{padding:13px;min-height:220px}.stage-explanation{font-size:12px;margin-top:13px;min-height:56px}.llm-controls .button{font-size:11px;padding:10px 11px;min-height:44px}.position{font-size:10px}.input-bubble{padding:18px}.input-bubble p{font-size:20px}.input-bubble span{font-size:9px}.mini-token-row{gap:6px}.mini-token-row span{font-size:15px;padding:9px}.vector-row{grid-template-columns:42px minmax(0,1fr) 40px;gap:7px}.vector-label{font-size:11px}.vector-cells{gap:3px}.vector-cells span{font-size:9px;min-height:36px}.vector-pos{font-size:8px}.invented{font-size:9px}.prob-option{font-size:12px;padding:12px;min-height:46px}.prob-option[aria-pressed=true]{padding:11px}.prob-option span:last-child{font-size:11px}.output-row{gap:9px}.output-box{min-width:90px;padding:13px}.output-box strong{font-size:20px}.output-box small{font-size:9px}.repeat-flow{font-size:10px;padding:10px;gap:7px}.flow-arrow{font-size:18px}footer{font-size:10px;margin:0 18px;gap:8px;padding:18px 0 24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.topbar,.tabs,.button,.llm-controls,footer{display:none!important}.panel[hidden]{display:block!important;page-break-before:always}.more-body{display:block}.card{box-shadow:none}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al explorador</a>
+  <header class="topbar">
+    <div class="topbar-inner"><a class="brand" href="../index.html">SEACHAD <span>IA EN ACCIÓN</span></a><a class="back" href="../index.html">← Volver al curso</a></div>
+  </header>
+  <main id="contenido">
+    <div class="hero"><div class="eyebrow">APRENDE TOCANDO</div><h1>IA por dentro.</h1><p>Tres ideas que se entienden mejor cuando las puedes mover.</p></div>
+    <div class="tabs" role="tablist" aria-label="Elige un concepto">
+      <button id="tab-tokens" role="tab" type="button" data-tab="tokens" aria-controls="panel-tokens" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h8v6H2Zm12 0h8v6h-8ZM2 15h5v6H2Zm9 0h11v6H11Z"/></svg><span>Tokens</span><small>01</small></button>
+      <button id="tab-contexto" role="tab" type="button" data-tab="contexto" aria-controls="panel-contexto" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3v18h4m10-18h4v18h-4"/><path d="M7 7h10M7 11h10M7 15h6"/><path d="M6 1h12M6 23h12"/></svg><span>Contexto</span><small>02</small></button>
+      <button id="tab-llm" role="tab" type="button" data-tab="llm" aria-controls="panel-llm" aria-selected="false" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><path d="M9 9h6v6H9Z"/></svg><span>Modelo</span><small>03</small></button>
+    </div>
+
+    <section id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" class="panel">
+      <div class="panel-heading"><div><span class="kicker">EJEMPLO REAL OBSERVADO</span><h2>Una frase. Ocho piezas.</h2><p>Un token puede ser una palabra, un fragmento o un signo.</p></div><div class="large-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h8v6H2Zm12 0h8v6h-8ZM2 15h5v6H2Zm9 0h11v6H11Z"/></svg></div></div>
+      <div class="token-stage card">
+        <div class="stage-top"><span class="micro-label">FRASE DE PRUEBA</span><span class="model-label">gpt-4o · o200k_base</span></div>
+        <p class="sample-phrase">Hola, ¿jugamos en equipo?</p>
+        <div class="tokens-controls"><label><input id="show-spaces" type="checkbox" checked> Ver espacios <span class="mono">·</span></label><label><input id="show-ids" type="checkbox"> Ver todos los IDs</label></div>
+        <div id="token-pieces" class="token-pieces" aria-label="Ocho tokens: toca uno para ver su ID"></div>
+        <p id="token-inspect" class="inspect" role="status" aria-live="polite"></p>
+        <div class="count-row"><div><span id="token-total" class="big-count">8</span> <span id="token-total-label">tokens de la frase</span></div><label class="template-switch"><input id="include-template" type="checkbox"> Añadir plantilla de chat</label></div>
+        <div class="token-meter" aria-hidden="true"><div id="text-meter">Texto · 8</div><div id="template-meter" hidden>Plantilla · 16</div></div>
+        <p id="token-formula" class="caption">Solo contamos los tokens de esta frase.</p>
+      </div>
+      <div class="challenge"><span class="challenge-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M6 9h12M6 13h8"/></svg></span><div><strong>Reto · 30 segundos</strong><p>¿Por qué «jugamos» ocupa dos piezas?</p></div><details class="answer"><summary>Ver respuesta</summary><p>Este tokenizador la divide en «jug» y «amos». Sus piezas no coinciden siempre con palabras completas.</p></details></div>
+      <details class="more"><summary>Necesito más explicación</summary><div class="more-body"><p>El modelo trabaja con identificadores de tokens. Aquí ves la división real observada en Tiktokenizer con <strong>o200k_base / gpt-4o</strong>. El símbolo · hace visible un espacio que ya pertenece al token.</p><p>En la prueba de chat, a los <strong>8 tokens de texto</strong> se añadieron <strong>16 de plantilla y sistema</strong>: total <strong>24</strong>. Esos 16 dependen de aquella configuración; no son una regla universal ni una factura API. Tampoco incluyen una respuesta generada.</p><p>Para otras frases usa un tokenizador real. Esta página conserva el ejemplo comprobado y no estima tokens contando palabras.</p><a href="https://help.openai.com/es-es/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener noreferrer">Leer qué es un token · OpenAI · ES ↗</a></div></details>
+      <a class="button primary external" href="https://tiktokenizer.vercel.app/" target="_blank" rel="noopener noreferrer">Prueba tu propia frase en Tiktokenizer <span>↗</span></a>
+      <p class="link-note">Herramienta externa en inglés. Mantén el mismo tokenizador al comparar frases.</p>
+    </section>
+
+    <section id="panel-contexto" role="tabpanel" aria-labelledby="tab-contexto" class="panel" hidden>
+      <div class="panel-heading"><div><span class="kicker">SIMULACIÓN DIDÁCTICA</span><h2>Guardado ≠ disponible ahora.</h2><p>Mueve la ventana. Después, prueba a resumir lo que quedó fuera.</p></div><div class="large-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3v18h4m10-18h4v18h-4"/><path d="M7 7h10M7 11h10M7 15h6"/><path d="M6 1h12M6 23h12"/></svg></div></div>
+      <div class="context-controls card"><div class="slider-field"><label for="context-capacity">Capacidad <output id="capacity-value" for="context-capacity">3 bloques</output></label><input id="context-capacity" type="range" min="2" max="6" value="3" step="1"><p>Bloques ficticios; no son tokens reales.</p></div><div class="slider-field"><label for="context-advance">Avance del chat <output id="advance-value" for="context-advance">8 mensajes</output></label><input id="context-advance" type="range" min="1" max="8" value="8" step="1"><p>Retrocede y observa cómo se llena.</p></div><button id="context-summary" class="button primary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6V4h6l3 3h9v13H3Z"/><path d="M3 10h18"/></svg> Resumir lo anterior</button></div>
+      <div class="context-grid">
+        <div class="context-box history-box"><div class="box-heading"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5c0 2-4 3-9 3S3 7 3 5s4-3 9-3 9 1 9 3Z"/><path d="M3 5v14c0 2 4 3 9 3s9-1 9-3V5M3 12c0 2 4 3 9 3s9-1 9-3"/></svg> Historial guardado</span><strong id="history-count">8</strong></div><div id="history-list" class="history-list" aria-label="Mensajes conservados en el historial"></div></div>
+        <div class="context-box window-box"><div class="box-heading"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3v18h4m10-18h4v18h-4"/><path d="M7 7h10M7 11h10M7 15h6"/><path d="M6 1h12M6 23h12"/></svg> Disponible ahora</span><strong id="window-count">3 / 3</strong></div><div id="context-window" class="context-window" aria-label="Información disponible en esta simulación"></div><p id="window-hint" class="caption"></p></div>
+      </div>
+      <div id="context-outcome" class="outcome" role="status" aria-live="polite"></div>
+      <div class="challenge"><span class="challenge-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-5l3 3M21 3v5h-5M20 14A8 8 0 0 1 6 19l-3-3M3 21v-5h5"/></svg></span><div><strong>Reto · 45 segundos</strong><p>Con 3 bloques y 8 mensajes, recupera cuántas personas juegan.</p></div></div>
+      <details class="more"><summary>Necesito más explicación</summary><div class="more-body"><p><strong>Historial</strong> es lo que está guardado. <strong>Contexto</strong> es la información que se incluye para una ejecución del modelo. También puede contener instrucciones, documentos o resultados de herramientas.</p><p>Este ejemplo conserva los últimos mensajes hasta llenar una capacidad ficticia. Al resumir, reserva un bloque para información anterior. Un sistema real cuenta tokens, puede seleccionar contenido de otra forma y debe reservar capacidad según sus límites de entrada y salida. Un resumen real también consume tokens y puede perder detalles.</p><p><strong>No todos los chats recortan así.</strong> Cambiar los deslizadores reinicia el resumen de esta demostración. La memoria persistente de una aplicación es otra función distinta.</p><p><strong>Sliding-window attention</strong> es un mecanismo interno de determinadas arquitecturas que limita conexiones de atención. No equivale a este recorte del historial ni al resumen de una conversación.</p><div class="resource-links"><a href="https://code.visualstudio.com/docs/agents/concepts/context" target="_blank" rel="noopener noreferrer">Contexto, historial y memoria · VS Code · EN ↗</a><a href="https://mistral.ai/news/announcing-mistral-7b/" target="_blank" rel="noopener noreferrer">Ventana de atención: figura «Attention drift» · Mistral · EN ↗</a></div></div></details>
+      <p class="simulation-note">Simulación local. El resumen está preparado para este ejemplo; aquí no trabaja una LLM.</p>
+    </section>
+
+    <section id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" class="panel" hidden>
+      <div class="panel-heading"><div><span class="kicker">RECORRIDO SIMPLIFICADO · SIN MODELO CONECTADO</span><h2>Una respuesta, token a token.</h2><p>Recorre las etapas de una LLM de tipo Transformer.</p></div><div class="large-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l10-4 10 4-10 4-10-4ZM2 12l10 4 10-4M2 18l10 4 10-4"/><path d="M5 8v3m7-1v3m7-5v3M5 14v3m7-1v3m7-5v3"/></svg></div></div>
+      <div id="llm-steps" class="llm-steps" aria-label="Etapas del recorrido">
+        <button type="button" data-step="0" aria-current="step"><span class="step-number">1</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M6 9h12M6 13h8"/></svg><span>Texto</span></button>
+        <button type="button" data-step="1"><span class="step-number">2</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h8v6H2Zm12 0h8v6h-8ZM2 15h5v6H2Zm9 0h11v6H11Z"/></svg><span>Tokens</span></button>
+        <button type="button" data-step="2"><span class="step-number">3</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6l10-4 10 4-10 4-10-4ZM2 12l10 4 10-4M2 18l10 4 10-4"/><path d="M5 8v3m7-1v3m7-5v3M5 14v3m7-1v3m7-5v3"/></svg><span>Vectores + posición</span></button>
+        <button type="button" data-step="3"><span class="step-number">4</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM12 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M9 6l6 2M7 8l1 8m8-4-5 5"/></svg><span>Atención + MLP</span></button>
+        <button type="button" data-step="4"><span class="step-number">5</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><path d="M9 9h6v6H9Z"/></svg><span>Probabilidades</span></button>
+        <button type="button" data-step="5"><span class="step-number">6</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-5l3 3M21 3v5h-5M20 14A8 8 0 0 1 6 19l-3-3M3 21v-5h5"/></svg><span>Añadir y repetir</span></button>
+      </div>
+      <div class="llm-display card"><div class="stage-top"><span id="llm-step-label" class="micro-label">PASO 1 / 6</span><span class="model-label">Ilustración educativa</span></div><h3 id="llm-stage-title"></h3><div id="llm-visual" class="llm-visual"></div><p id="llm-stage-text" class="stage-explanation" aria-live="polite"></p></div>
+      <div class="llm-controls"><button id="llm-reset" class="button" type="button">Reiniciar</button><span id="llm-position" class="position">1 de 6</span><button id="llm-next" class="button primary" type="button">Siguiente paso →</button></div>
+      <details class="more"><summary>Necesito más explicación</summary><div class="more-body"><p>En un Transformer que genera texto, los tokens se representan mediante números. La información de posición ayuda a distinguir su orden. Los bloques de atención relacionan representaciones; las redes MLP las transforman. Muchas capas repiten estas operaciones.</p><p>Una proyección final produce puntuaciones que se convierten en probabilidades para el siguiente token. La estrategia de generación selecciona uno; no siempre tiene que ser el más probable. Después se añade y el proceso continúa hasta una condición de parada.</p><p><strong>Vectores, pesos y probabilidades de esta vista son inventados.</strong> Las tres opciones de salida son un ejemplo reducido. No se está consultando un modelo ni mostrando su pensamiento interno. La tokenización del mensaje de entrada sí reutiliza el ejemplo observado de la primera pestaña.</p><p>Esta vista resume un tipo de arquitectura. Omite operaciones y detalles; no representa todos los modelos ni toda la aplicación que los utiliza.</p><a href="https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=es-419" target="_blank" rel="noopener noreferrer">LLM y atención con dibujos · Google · ES ↗</a></div></details>
+      <details class="more explore-more"><summary>Quiero explorar un modelo de verdad</summary><div class="more-body"><p><strong>Transformer Explainer</strong> ejecuta un pequeño GPT-2. Su descarga opcional es de aproximadamente <strong>600 MB</strong>: úsalo en ordenador con una conexión suficiente.</p><a class="button primary external" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">Abrir Transformer Explainer · EN ↗</a><p class="resource-gap"><strong>LLM Visualization</strong>, de Brendan Bycroft, permite recorrer una red de tipo GPT en 3D. Requiere <strong>WebGL2</strong>; su ejemplo inicial es una red diminuta, no ChatGPT.</p><a class="button external" href="https://bbycroft.net/llm" target="_blank" rel="noopener noreferrer">Abrir LLM Visualization · EN ↗</a></div></details>
+    </section>
+    <noscript><div class="outcome">Activa JavaScript para mover estos exploradores. Puedes leer las explicaciones extendidas y abrir los recursos externos.</div></noscript>
+  </main>
+  <footer><span>SEACHAD · Curso IA en acción</span><a href="../index.html">Índice del curso ↗</a><span>Sin API ni descargas automáticas</span></footer>
+  <script>/* Standalone educational explorers. Generated by ChatGPT, owner Seachad - (FGV). */
+'use strict';
+
+const OBSERVED_TOKENS = [
+  {text:'Hola', id:49864}, {text:',', id:11}, {text:' ¿', id:12873},
+  {text:'jug', id:63159}, {text:'amos', id:4064}, {text:' en', id:469},
+  {text:' equipo', id:22118}, {text:'?', id:30}
+];
+const CHAT_MESSAGES = [
+  'Somos 6 personas.',
+  'Juego con tres palabras por ronda.',
+  'Cada ronda dura 30 segundos.',
+  'Cambio: ahora somos 8.',
+  'Sin repetir palabras.',
+  'Hay dos equipos.',
+  'Ganamos al llegar a 10 puntos.',
+  'Resume las reglas vigentes.'
+];
+const TAB_IDS = ['tokens', 'contexto', 'llm'];
+const explorerState = {selectedToken:0, summary:false, step:0, candidate:'Sí'};
+const LLM_HEADINGS = ['El texto entra en la aplicación.', 'El tokenizador lo divide.', 'Cada token se representa con números.', 'Las capas relacionan y transforman.', 'Se calculan opciones para continuar.', 'Se añade un token y se repite.'];
+const LLM_EXPLANATIONS = [
+  'La aplicación prepara el contexto: mensaje, instrucciones y la información pertinente.',
+  'Estas ocho piezas reutilizan la tokenización real observada en la primera pestaña.',
+  'Los vectores representan tokens; la información de posición ayuda a distinguir su orden. Números inventados para esta ilustración.',
+  'La atención mezcla información de posiciones permitidas. La MLP transforma las representaciones. Un modelo real repite estos bloques en muchas capas.',
+  'Toca una opción. Estos porcentajes son inventados: ilustran una distribución reducida, no una predicción real.',
+  'El token elegido se añade a la salida. El modelo continúa con el nuevo contexto y vuelve a calcular, hasta una condición de parada.'
+];
+
+/**
+Escape text before inserting fixed educational data into HTML.
+Params:
+- value: String or number to display as text.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> escapeText('Hola <equipo>');
+*/
+function escapeText(value) {
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+/**
+Show one panel and synchronize the accessible tab states.
+Params:
+- id: Allowed hash identifier: tokens, contexto or llm.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> activateTab('contexto');
+*/
+function activateTab(id) {
+  const selected = TAB_IDS.includes(id) ? id : 'tokens';
+  for (const candidate of TAB_IDS) {
+    const active = candidate === selected;
+    document.getElementById('tab-' + candidate).setAttribute('aria-selected', String(active));
+    document.getElementById('tab-' + candidate).tabIndex = active ? 0 : -1;
+    document.getElementById('panel-' + candidate).hidden = !active;
+  }
+}
+
+/**
+Read the current URL hash and display its matching panel.
+Params: none. Invalid or missing hashes select Tokens without executing input.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> onHashChange();
+*/
+function onHashChange() {
+  const target = location.hash.slice(1);
+  if (target === 'contenido') return;
+  activateTab(target);
+}
+
+/**
+Select a tab from a click and preserve a shareable URL hash.
+Params:
+- event: Click event raised by the tab list.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.querySelector('[data-tab="llm"]').click();
+*/
+function onTabClick(event) {
+  const button = event.target.closest('[data-tab]');
+  if (!button) return;
+  const id = button.dataset.tab;
+  activateTab(id);
+  if (location.hash !== '#' + id) location.hash = id;
+}
+
+/**
+Implement keyboard navigation for the accessible tab list.
+Params:
+- event: Keydown event; arrows, Home and End select another tab.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.querySelector('[data-tab="tokens"]').dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true}));
+*/
+function onTabKeydown(event) {
+  const button = event.target.closest('[data-tab]');
+  if (!button) return;
+  const current = TAB_IDS.indexOf(button.dataset.tab);
+  let next = current;
+  if (event.key === 'ArrowRight') next = (current + 1) % TAB_IDS.length;
+  else if (event.key === 'ArrowLeft') next = (current + TAB_IDS.length - 1) % TAB_IDS.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = TAB_IDS.length - 1;
+  else return;
+  event.preventDefault();
+  const nextButton = document.getElementById('tab-' + TAB_IDS[next]);
+  nextButton.click();
+  nextButton.focus();
+}
+
+/**
+Render the eight observed tokens, their selected ID and optional template total.
+Params: none. Reads the visible controls and explorerState.selectedToken.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> renderTokens();
+*/
+function renderTokens() {
+  const spaces = document.getElementById('show-spaces').checked;
+  const ids = document.getElementById('show-ids').checked;
+  const withTemplate = document.getElementById('include-template').checked;
+  let pieces = '';
+  for (let index = 0; index < OBSERVED_TOKENS.length; index += 1) {
+    const item = OBSERVED_TOKENS[index];
+    const visible = spaces ? item.text.replaceAll(' ', '·') : item.text;
+    pieces += '<button type="button" class="token-piece token-color-' + index + '" data-token="' + index + '" aria-pressed="' + String(index === explorerState.selectedToken) + '" aria-label="Token ' + (index + 1) + ': ' + escapeText(item.text) + ', ID ' + item.id + '"><span class="token-index">' + (index + 1) + '</span><span class="token-text" style="white-space:pre">' + escapeText(visible) + '</span><small' + (ids ? '' : ' hidden') + '>ID ' + item.id + '</small></button>';
+  }
+  document.getElementById('token-pieces').innerHTML = pieces;
+  const selected = OBSERVED_TOKENS[explorerState.selectedToken];
+  const selectedText = selected.text.replaceAll(' ', '·');
+  document.getElementById('token-inspect').innerHTML = '<strong>Token ' + (explorerState.selectedToken + 1) + ': <span class="mono">«' + escapeText(selectedText) + '»</span></strong> · ID <span class="mono">' + selected.id + '</span>' + (selected.text.startsWith(' ') ? '<br>El espacio inicial pertenece a esta pieza.' : '');
+  document.getElementById('token-total').textContent = withTemplate ? '24' : '8';
+  document.getElementById('token-total-label').textContent = withTemplate ? 'tokens con la plantilla observada' : 'tokens de la frase';
+  document.getElementById('template-meter').hidden = !withTemplate;
+  document.getElementById('token-formula').textContent = withTemplate ? '8 de texto + 16 de plantilla y sistema = 24 en esta prueba. No incluye una respuesta.' : 'Solo contamos los tokens de esta frase.';
+}
+
+/**
+Select a token from the clickable pieces and preserve keyboard focus.
+Params:
+- event: Click event delegated from the token container.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.querySelector('[data-token="3"]').click();
+*/
+function onTokenClick(event) {
+  const button = event.target.closest('[data-token]');
+  if (!button) return;
+  explorerState.selectedToken = Number(button.dataset.token);
+  renderTokens();
+  document.querySelector('[data-token="' + explorerState.selectedToken + '"]').focus({preventScroll:true});
+}
+
+/**
+Return a prepared summary of the relevant example facts before a cutoff.
+Params:
+- count: Number of earlier sample messages summarized; no language model runs.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> preparedSummary(6);
+*/
+function preparedSummary(count) {
+  const parts = [];
+  if (count >= 1) parts.push(count >= 4 ? '8 personas' : '6 personas');
+  if (count >= 2) parts.push('3 palabras por ronda');
+  if (count >= 3) parts.push('30 segundos');
+  if (count >= 5) parts.push('sin repetir');
+  if (count >= 6) parts.push('2 equipos');
+  if (count >= 7) parts.push('meta: 10 puntos');
+  return parts.join(' · ') + '.';
+}
+
+/**
+Render saved history, the current illustrative window and participant recall.
+Params: none. Reads the capacity/advance sliders and explorerState.summary.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> renderContext();
+*/
+function renderContext() {
+  const capacity = Number(document.getElementById('context-capacity').value);
+  const advance = Number(document.getElementById('context-advance').value);
+  const canSummarize = advance > capacity;
+  if (!canSummarize) explorerState.summary = false;
+  const summarize = explorerState.summary && canSummarize;
+  const recentCount = Math.min(advance, capacity - (summarize ? 1 : 0));
+  const start = advance - recentCount;
+  let history = '';
+  for (let index = 0; index < advance; index += 1) {
+    const active = index >= start;
+    const status = active ? 'En contexto' : (summarize ? 'Incluido en el resumen' : 'Solo en el historial');
+    const itemClass = active ? 'in-context' : (summarize ? 'summarized' : 'out-context');
+    history += '<div class="history-item ' + itemClass + '" data-message="' + (index + 1) + '"><span class="message-no">M' + (index + 1) + '</span><div><p>' + escapeText(CHAT_MESSAGES[index]) + '</p><span class="status-label">' + status + '</span></div></div>';
+  }
+  let windowHtml = '';
+  if (summarize) {
+    windowHtml += '<div class="window-item summary-card"><span class="mini-kicker">RESUMEN DE M1–M' + start + ' · 1 BLOQUE FICTICIO</span>' + escapeText(preparedSummary(start)) + '</div>';
+  }
+  for (let index = start; index < advance; index += 1) {
+    windowHtml += '<div class="window-item" data-window-message="' + (index + 1) + '"><span class="mini-kicker">MENSAJE ' + (index + 1) + '</span>' + escapeText(CHAT_MESSAGES[index]) + '</div>';
+  }
+  const used = recentCount + (summarize ? 1 : 0);
+  for (let empty = used; empty < capacity; empty += 1) {
+    windowHtml += '<div class="empty-slot">Bloque disponible</div>';
+  }
+  document.getElementById('capacity-value').textContent = capacity + ' bloques';
+  document.getElementById('advance-value').textContent = advance + (advance === 1 ? ' mensaje' : ' mensajes');
+  document.getElementById('history-count').textContent = String(advance);
+  document.getElementById('window-count').textContent = used + ' / ' + capacity;
+  document.getElementById('history-list').innerHTML = history;
+  document.getElementById('context-window').innerHTML = windowHtml;
+  document.getElementById('window-hint').textContent = summarize ? 'El resumen usa espacio. Los mensajes originales siguen guardados.' : (start > 0 ? start + ' mensajes anteriores no entran en esta ventana.' : 'Por ahora, todos los mensajes caben.');
+  const summaryButton = document.getElementById('context-summary');
+  summaryButton.disabled = !canSummarize;
+  summaryButton.setAttribute('aria-pressed', String(summarize));
+  summaryButton.innerHTML = document.querySelector('[data-step="5"] .icon').outerHTML + (summarize ? ' Quitar resumen' : ' Resumir lo anterior');
+  const availableIds = new Set();
+  for (let index = start; index < advance; index += 1) availableIds.add(index + 1);
+  if (summarize) {
+    for (let index = 0; index < start; index += 1) availableIds.add(index + 1);
+  }
+  let players = null;
+  if (availableIds.has(4)) players = 8;
+  else if (availableIds.has(1)) players = 6;
+  const outcome = document.getElementById('context-outcome');
+  outcome.classList.toggle('good', players !== null);
+  outcome.innerHTML = '<strong>¿Cuántas personas juegan?</strong>' + (players !== null ? 'El contexto disponible contiene el dato: <b>' + players + ' personas</b>.' : 'El dato sigue guardado, pero <b>no está en la ventana actual</b>. Prueba a resumir lo anterior.');
+}
+
+/**
+Apply a slider change and restart the illustrative context without a summary.
+Params:
+- event: Input event from either context slider; its new value is read from DOM.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.getElementById('context-capacity').dispatchEvent(new Event('input'));
+*/
+function onContextInput(event) {
+  explorerState.summary = false;
+  renderContext();
+}
+
+/**
+Toggle the prepared summary in the current capacity.
+Params: none. Requires older messages outside the uncompressed window.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.getElementById('context-summary').click();
+*/
+function onSummaryClick() {
+  explorerState.summary = !explorerState.summary;
+  renderContext();
+}
+
+/**
+Build the educational visualization for a chosen LLM stage.
+Params:
+- step: Zero-based stage from 0 to 5; numerical examples are illustrative.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> llmVisualMarkup(2);
+*/
+function llmVisualMarkup(step) {
+  if (step === 0) {
+    return '<div class="input-bubble"><span>MENSAJE DEL USUARIO</span><p>Hola, ¿jugamos en equipo?</p></div>';
+  }
+  if (step === 1) {
+    let html = '<div><div class="mini-token-row">';
+    for (let index = 0; index < OBSERVED_TOKENS.length; index += 1) {
+      html += '<span class="token-color-' + index + '">' + escapeText(OBSERVED_TOKENS[index].text.replaceAll(' ', '·')) + '</span>';
+    }
+    return html + '</div><p class="caption" style="text-align:center">8 piezas observadas · cada una tiene su ID</p></div>';
+  }
+  if (step === 2) {
+    return '<div class="vector-grid"><div class="vector-row"><span class="vector-label">Hola</span><div class="vector-cells"><span style="background:#cce2b3">0.2</span><span style="background:#e8d8f1">−0.5</span><span style="background:#b3d3e6">0.8</span><span style="background:#e5e9d8">0.1</span></div><span class="vector-pos">posición 1</span></div><div class="vector-row"><span class="vector-label">,</span><div class="vector-cells"><span style="background:#e6d9ee">−0.4</span><span style="background:#d2e6be">0.3</span><span style="background:#ebe1c7">0.1</span><span style="background:#c4dfec">0.6</span></div><span class="vector-pos">posición 2</span></div><div class="vector-row"><span class="vector-label">·¿</span><div class="vector-cells"><span style="background:#bfd8a3">0.7</span><span style="background:#ebdce7">−0.2</span><span style="background:#d1e2eb">0.4</span><span style="background:#e3def1">−0.3</span></div><span class="vector-pos">posición 3</span></div><p class="invented">Solo tres tokens y cuatro dimensiones para ilustrarlo. Valores inventados.</p></div>';
+  }
+  if (step === 3) {
+    return '<div class="attention-visual"><svg viewBox="0 0 530 240" role="img" aria-label="Ilustración: el token final se relaciona con jug, amos y equipo; la representación pasa por una MLP"><path d="M113 49C195 49 150 113 236 113M113 113H236M113 177C195 177 150 113 236 113" fill="none" stroke="#7aa0b4" stroke-width="5"/><rect x="12" y="25" width="100" height="46" rx="9" fill="#f7dec5"/><rect x="12" y="90" width="100" height="46" rx="9" fill="#f3d9e3"/><rect x="12" y="155" width="100" height="46" rx="9" fill="#dcdcf0"/><text x="62" y="54" text-anchor="middle" fill="#244358" font-family="system-ui" font-size="20">jug</text><text x="62" y="119" text-anchor="middle" fill="#244358" font-family="system-ui" font-size="20">amos</text><text x="62" y="184" text-anchor="middle" fill="#244358" font-family="system-ui" font-size="20">equipo</text><circle cx="264" cy="113" r="39" fill="#d4e7bd" stroke="#93b177" stroke-width="2"/><text x="264" y="121" text-anchor="middle" fill="#264326" font-family="system-ui" font-size="27">?</text><path d="M306 113H366" stroke="#6e8c9c" stroke-width="3"/><path d="M360 107l9 6-9 6" fill="none" stroke="#6e8c9c" stroke-width="3"/><rect x="378" y="76" width="132" height="74" rx="12" fill="#dbe8f0" stroke="#a9c1d0"/><text x="444" y="119" text-anchor="middle" fill="#244358" font-family="system-ui" font-size="25">MLP</text><text x="264" y="179" text-anchor="middle" fill="#546b78" font-family="system-ui" font-size="15">relacionar</text><text x="444" y="179" text-anchor="middle" fill="#546b78" font-family="system-ui" font-size="15">transformar</text><text x="265" y="225" text-anchor="middle" fill="#667a86" font-family="system-ui" font-size="14">Vista parcial y simplificada. No son pesos de un modelo real.</text></svg></div>';
+  }
+  if (step === 4) {
+    const candidates = [{label:'Sí', probability:52}, {label:'Claro', probability:31}, {label:'Podemos', probability:17}];
+    let html = '<div class="prob-list">';
+    for (const candidate of candidates) {
+      html += '<button type="button" class="prob-option" data-candidate="' + candidate.label + '" aria-pressed="' + String(candidate.label === explorerState.candidate) + '" style="--prob:' + candidate.probability + '%"><span>' + candidate.label + '</span><span>' + candidate.probability + '%</span></button>';
+    }
+    return html + '<p class="invented">Probabilidades inventadas · 3 opciones de ejemplo · toca una</p></div>';
+  }
+  const loopIcon = document.querySelector('[data-step="5"] .icon').outerHTML;
+  return '<div class="output-visual"><div class="output-row"><div class="output-box"><small>SALIDA INICIAL</small><strong>…</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="output-box selected"><small>TOKEN ELEGIDO</small><strong>' + escapeText(explorerState.candidate) + '</strong></div></div><div class="repeat-flow">' + loopIcon + '<span>Añadir al contexto → calcular el siguiente token</span></div><p class="invented">El ciclo se repite hasta parar. Aquí solo recorremos la ilustración.</p></div>';
+}
+
+/**
+Update the step navigation and currently visible LLM illustration.
+Params: none. Uses explorerState.step and explorerState.candidate.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> renderLlm();
+*/
+function renderLlm() {
+  const step = explorerState.step;
+  for (const button of document.querySelectorAll('[data-step]')) {
+    const number = Number(button.dataset.step);
+    if (number === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+    button.classList.toggle('passed', number < step);
+  }
+  document.getElementById('llm-step-label').textContent = 'PASO ' + (step + 1) + ' / 6';
+  document.getElementById('llm-stage-title').textContent = LLM_HEADINGS[step];
+  document.getElementById('llm-visual').innerHTML = llmVisualMarkup(step);
+  document.getElementById('llm-stage-text').textContent = LLM_EXPLANATIONS[step];
+  document.getElementById('llm-position').textContent = (step + 1) + ' de 6';
+  document.getElementById('llm-next').textContent = step === 5 ? 'Recorrido completado' : 'Siguiente paso →';
+  document.getElementById('llm-next').disabled = step === 5;
+  document.getElementById('llm-reset').disabled = step === 0;
+}
+
+/**
+Select an LLM stage directly from the six stage buttons.
+Params:
+- event: Click event delegated from the stage button group.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.querySelector('[data-step="4"]').click();
+*/
+function onStepClick(event) {
+  const button = event.target.closest('[data-step]');
+  if (!button) return;
+  explorerState.step = Number(button.dataset.step);
+  renderLlm();
+}
+
+/**
+Choose one illustrative candidate and retain keyboard focus on its button.
+Params:
+- event: Click event inside the LLM illustration; only predefined candidates apply.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> document.querySelector('[data-candidate="Claro"]').click();
+*/
+function onCandidateClick(event) {
+  const button = event.target.closest('[data-candidate]');
+  if (!button) return;
+  explorerState.candidate = button.dataset.candidate;
+  renderLlm();
+  document.querySelector('[data-candidate="' + explorerState.candidate + '"]').focus({preventScroll:true});
+}
+
+/**
+Advance the LLM illustration by one stage, capped at its final stage.
+Params: none. Does not query a model or generate output.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> onNextStep();
+*/
+function onNextStep() {
+  explorerState.step = Math.min(5, explorerState.step + 1);
+  renderLlm();
+}
+
+/**
+Reset the walkthrough to its initial input and default illustrative candidate.
+Params: none. No stored files or course progress are modified.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> onResetLlm();
+*/
+function onResetLlm() {
+  explorerState.step = 0;
+  explorerState.candidate = 'Sí';
+  renderLlm();
+}
+
+/**
+Wire native controls and initialize all three standalone explorers.
+Params: none. All data and assets are embedded in the HTML page.
+Generated by ChatGPT, owner Seachad - (FGV).
+>>> initializeExplorers();
+*/
+function initializeExplorers() {
+  document.querySelector('.tabs').addEventListener('click', onTabClick);
+  document.querySelector('.tabs').addEventListener('keydown', onTabKeydown);
+  window.addEventListener('hashchange', onHashChange);
+  document.getElementById('show-spaces').addEventListener('change', renderTokens);
+  document.getElementById('show-ids').addEventListener('change', renderTokens);
+  document.getElementById('include-template').addEventListener('change', renderTokens);
+  document.getElementById('token-pieces').addEventListener('click', onTokenClick);
+  document.getElementById('context-capacity').addEventListener('input', onContextInput);
+  document.getElementById('context-advance').addEventListener('input', onContextInput);
+  document.getElementById('context-summary').addEventListener('click', onSummaryClick);
+  document.getElementById('llm-steps').addEventListener('click', onStepClick);
+  document.getElementById('llm-visual').addEventListener('click', onCandidateClick);
+  document.getElementById('llm-next').addEventListener('click', onNextStep);
+  document.getElementById('llm-reset').addEventListener('click', onResetLlm);
+  renderTokens();
+  renderContext();
+  renderLlm();
+  onHashChange();
+}
+initializeExplorers();
+</script>
+</body>
+</html>
